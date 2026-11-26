@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dasha's SAT Math Studio ✨ Personalised Practice Platform</title>
+  <style>
+    :root {
+      --pink-50: #fff5f8;
+      --pink-100: #ffe6ef;
+      --pink-200: #ffc7dc;
+      --pink-300: #ff9ec2;
+      --pink-400: #ff69a3;
+      --pink-500: #f43f85;
+      --pink-600: #d81b68;
+      --rose-700: #9f124d;
+      --lavender-100: #f5ebff;
+      --lavender-400: #b57edc;
+      --surface: #ffffff;
+      --surface-soft: #fff9fb;
+      --text-main: #2d1624;
+      --text-muted: #6e4a5e;
+      --border-pink: #f8c6da;
+      --success-bg: #ecfdf5;
+      --success-border: #34d399;
+      --success-text: #065f46;
+      --error-bg: #fff1f2;
+      --error-border: #fb7185;
+      --error-text: #9f1239;
+      --shadow-soft: 0 10px 28px rgba(244, 63, 133, 0.10);
+      --shadow-glow: 0 6px 20px rgba(255, 105, 163, 0.24);
+      --radius-lg: 22px;
+      --radius-md: 15px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, #ffd9e8 0%, transparent 32%),
+        radial-gradient(circle at 88% 18%, #f4dcff 0%, transparent 30%),
+        radial-gradient(circle at 50% 90%, #ffe3ee 0%, transparent 40%),
+        var(--pink-50);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.55;
+      padding-bottom: 60px;
+    }
+
+    /* Glossy Y2K Topbar */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,235,244,0.88) 100%);
+      backdrop-filter: blur(14px);
+      border-bottom: 1.5px solid var(--pink-200);
+      box-shadow: 0 4px 20px rgba(244, 63, 133, 0.08);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ff85b6 0%, #f43f85 60%, #c04cfd 100%);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.65), var(--shadow-glow);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.12rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, var(--pink-600), #9b30ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    nav.nav-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 8px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--pink-100);
+      color: var(--pink-600);
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(180deg, #ff7eb3 0%, #f43f85 100%);
+      color: #fff;
+      border-color: #ff9ec2;
+      box-shadow: inset 0 1.5px 2px rgba(255,255,255,0.6), 0 4px 12px rgba(244, 63, 133, 0.28);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 26px auto 0;
+      padding: 0 20px;
+    }
+
+    .view {
+      display: none;
+      animation: fadeUp 0.28s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Banner */
+    .hero-card {
+      background: linear-gradient(135deg, #ffffff 0%, #ffe6f0 55%, #f6e7ff 100%);
+      border: 1.5px solid var(--pink-200);
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .hero-card::after {
+      content: "✦ ✧ ⋆";
+      position: absolute;
+      top: 18px;
+      right: 26px;
+      font-size: 1.5rem;
+      color: var(--pink-400);
+      opacity: 0.55;
+      letter-spacing: 6px;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(180deg, #fff 0%, #ffe1ed 100%);
+      border: 1px solid var(--pink-300);
+      color: var(--pink-600);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-title {
+      font-size: 1.85rem;
+      font-weight: 850;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      max-width: 720px;
+      font-size: 0.98rem;
+      margin-bottom: 18px;
+    }
+
+    .btn-glossy {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(180deg, #ff7ab2 0%, #f43f85 100%);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.94rem;
+      border: 1.5px solid #ff9ec2;
+      padding: 11px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: inset 0 2px 3px rgba(255,255,255,0.6), var(--shadow-glow);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn-glossy:hover {
+      transform: translateY(-2px);
+      box-shadow: inset 0 2px 3px rgba(255,255,255,0.7), 0 8px 24px rgba(244, 63, 133, 0.35);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      color: var(--pink-600);
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: 1.5px solid var(--pink-300);
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--pink-100);
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border-pink);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value {
+      font-size: 1.9rem;
+      font-weight: 850;
+      color: var(--pink-600);
+      margin: 4px 0;
+    }
+
+    .stat-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      background: var(--pink-100);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+      border: 1px solid var(--pink-200);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #ff7eb3, #f43f85, #b57edc);
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Section Headers */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .sec-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    /* Topic Cards Grid */
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .topic-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border-pink);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .topic-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--pink-400);
+    }
+
+    .topic-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .domain-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #8b2fc9;
+      background: var(--lavender-100);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .priority-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--pink-600);
+      background: var(--pink-100);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .topic-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .topic-sub {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .ref-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .ref-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--surface-soft);
+      border: 1px solid var(--pink-200);
+      color: var(--rose-700);
+      padding: 2px 9px;
+      border-radius: 8px;
+    }
+
+    .topic-footer {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Module Workspace */
+    .workspace-header {
+      background: var(--surface);
+      border: 1.5px solid var(--border-pink);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .stage-stepper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .stage-btn {
+      flex: 1 1 170px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--pink-200);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .stage-btn.active {
+      background: linear-gradient(135deg, #ffe3ef 0%, #f5e6ff 100%);
+      border-color: var(--pink-500);
+      box-shadow: 0 4px 12px rgba(244, 63, 133, 0.15);
+    }
+
+    .stage-step-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--pink-600);
+    }
+
+    .stage-step-name {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    /* Original Mistake Review Cards */
+    .orig-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border-pink);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .orig-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--pink-200);
+      margin-bottom: 14px;
+    }
+
+    .q-prompt {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      line-height: 1.65;
+    }
+
+    .ans-compare {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .ans-box {
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .ans-box.wrong {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+    }
+
+    .ans-box.right {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .explain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--pink-200);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .explain-item h4 {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--pink-600);
+      margin-bottom: 4px;
+    }
+
+    .explain-item p {
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    /* Interactive Question Card */
+    .level-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .lvl-chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--pink-200);
+      background: #fff;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .lvl-chip.active {
+      background: var(--pink-500);
+      color: #fff;
+      border-color: var(--pink-500);
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border-pink);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .lvl-badge {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+
+    .lvl-1 { background: #e0f2fe; color: #0369a1; }
+    .lvl-2 { background: #fef3c7; color: #b45309; }
+    .lvl-3 { background: #fce7f3; color: #be185d; }
+
+    .choices-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .choice-btn {
+      text-align: left;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--pink-200);
+      background: var(--surface-soft);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--pink-400);
+      background: var(--pink-100);
+    }
+
+    .choice-btn.selected {
+      border-color: var(--pink-500);
+      background: #ffe1ed;
+      box-shadow: 0 0 0 2px rgba(244, 63, 133, 0.18);
+    }
+
+    .choice-btn.correct-reveal {
+      border-color: var(--success-border);
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .choice-btn.wrong-reveal {
+      border-color: var(--error-border);
+      background: var(--error-bg);
+      color: var(--error-text);
+    }
+
+    .numeric-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .numeric-input {
+      padding: 11px 15px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--pink-300);
+      font-size: 1rem;
+      font-weight: 700;
+      width: 220px;
+      color: var(--text-main);
+      background: var(--surface-soft);
+    }
+
+    .numeric-input:focus {
+      outline: none;
+      border-color: var(--pink-500);
+      box-shadow: 0 0 0 3px rgba(244, 63, 133, 0.16);
+    }
+
+    .feedback-panel {
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid;
+      animation: fadeUp 0.2s ease;
+    }
+
+    .feedback-panel.ok {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .feedback-panel.bad {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .feedback-title {
+      font-weight: 850;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .feedback-body {
+      font-size: 0.9rem;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .trap-note {
+      margin-top: 8px;
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: 9px;
+      font-size: 0.85rem;
+      color: var(--rose-700);
+      border-left: 3px solid var(--pink-500);
+    }
+
+    /* Performance Bars */
+    .perf-row {
+      margin-bottom: 14px;
+    }
+
+    .perf-row-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1.5px solid var(--border-pink);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid var(--pink-100);
+    }
+
+    th {
+      background: var(--pink-100);
+      color: var(--rose-700);
+      font-weight: 800;
+    }
+
+    code {
+      background: var(--pink-100);
+      color: var(--pink-600);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 680px) {
+      .hero-title { font-size: 1.45rem; }
+      .topbar-inner { justify-content: center; }
+      .numeric-input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="switchView('home')">
+        <div class="brand-icon">✦</div>
+        <div>
+          <div class="brand-title">Dasha's SAT Math Studio</div>
+          <div class="brand-sub">Sitting 2 Diagnostic • 22 Targeted Mistakes • 142 Interactive Questions</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs">
+        <button class="nav-btn active" data-view="home" onclick="switchView('home')">Home Dashboard</button>
+        <button class="nav-btn" data-view="topics" onclick="switchView('topics')">Topic Practice</button>
+        <button class="nav-btn" data-view="performance" onclick="switchView('performance')">My Performance</button>
+        <button class="nav-btn" data-view="additional" onclick="switchView('additional')">Additional Practice</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME DASHBOARD -->
+    <section id="view-home" class="view active">
+      <div class="hero-card">
+        <div class="pill-tag">✦ Personalised Practice-First Studio • Digital SAT Math</div>
+        <h1 class="hero-title">Welcome back, Dasha! Ready to turn every mock miss into an easy point?</h1>
+        <p class="hero-desc">
+          Built directly from your <strong>Digital SAT Mock Sitting 2 (26 Nov 2026)</strong>. You scored <strong>22/44</strong> overall (<strong>14/22</strong> in Module 1 and <strong>8/22</strong> in Harder Module 2). Every single one of your <strong>10 incorrect</strong> and <strong>12 unanswered</strong> questions is organized below into 8 focused, pattern-recognition practice modules.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button class="btn-glossy" onclick="continuePractising()">Continue Practising ✦</button>
+          <button class="btn-secondary" onclick="switchView('topics')">Browse All 8 Modules</button>
+        </div>
+      </div>
+
+      <div class="stats-grid" id="home-stats-grid"></div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">Priority Focus Areas (From Sitting 2)</h2>
+        <span style="font-size:0.84rem; color:var(--text-muted); font-weight:700;">Grouped by underlying SAT skill</span>
+      </div>
+      <div class="topic-grid" id="home-priority-grid"></div>
+    </section>
+
+    <!-- TOPIC PRACTICE (LIST + ACTIVE MODULE WORKSPACE) -->
+    <section id="view-topics" class="view">
+      <div id="topics-overview">
+        <div class="sec-head">
+          <h2 class="sec-title">All 8 Personalised SAT Math Modules</h2>
+          <span style="font-size:0.84rem; color:var(--text-muted); font-weight:700;">Each module: Mistake Review → 10 Progressive Questions → 5 Mixed Challenge → Original Retake</span>
+        </div>
+        <div class="topic-grid" id="all-topics-grid"></div>
+      </div>
+
+      <div id="module-workspace" style="display:none;"></div>
+    </section>
+
+    <!-- MY PERFORMANCE -->
+    <section id="view-performance" class="view">
+      <div class="sec-head">
+        <h2 class="sec-title">My Performance & Mastery Analytics</h2>
+        <button class="btn-secondary" onclick="resetAllProgress()">Reset Saved Progress</button>
+      </div>
+      <div class="stats-grid" id="perf-summary-grid"></div>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:18px; margin-bottom:24px;">
+        <div class="stat-card">
+          <h3 style="font-size:1rem; font-weight:800; margin-bottom:14px;">Accuracy by Topic Module</h3>
+          <div id="perf-topic-bars"></div>
+        </div>
+        <div class="stat-card">
+          <h3 style="font-size:1rem; font-weight:800; margin-bottom:14px;">Accuracy by Difficulty Tier</h3>
+          <div id="perf-diff-bars"></div>
+          <div style="margin-top:20px; padding-top:14px; border-top:1px dashed var(--pink-200);">
+            <h4 style="font-size:0.88rem; font-weight:800; color:var(--pink-600); margin-bottom:6px;">Repeated Struggle Detector ✦</h4>
+            <p id="struggle-summary" style="font-size:0.85rem; color:var(--text-muted);"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">Original Mock Exam Mistakes Tracker (22 Questions)</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Exam Ref</th>
+              <th>Module & Concept</th>
+              <th>Mock Result</th>
+              <th>Mock Time</th>
+              <th>Retake Status</th>
+            </tr>
+          </thead>
+          <tbody id="originals-tracker-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ADDITIONAL PRACTICE -->
+    <section id="view-additional" class="view">
+      <div class="hero-card" style="padding:22px 26px;">
+        <div class="pill-tag">✦ Adaptive Drill & Mixed Revision</div>
+        <h2 class="hero-title" style="font-size:1.45rem;">Targeted Mistake Drills & Cross-Topic SAT Simulator</h2>
+        <p class="hero-desc" style="margin-bottom:14px;">
+          Practice questions you previously missed, or launch a randomized 10-question mixed SAT set across all your weak spots without topic labels—just like test day!
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button class="btn-glossy" onclick="generateAdaptiveSet('missed')">Drill My Missed Questions ✦</button>
+          <button class="btn-secondary" onclick="generateAdaptiveSet('mixed10')">Random 10-Question Mixed Set</button>
+          <button class="btn-secondary" onclick="generateAdaptiveSet('hard')">Level 3 SAT Challenge Set</button>
+        </div>
+      </div>
+      <div id="additional-arena"></div>
+    </section>
+  </main>
+
+  <script>
+    const MODULES = [{"id": "mod-linear-eq", "domain": "Algebra", "title": "Linear Equations & Intercepts", "subtitle": "Slope extraction, distributive expansion, and x/y-intercept ratios", "badge": "2 Missed • High Priority", "origRefs": ["Module 1 • Q13", "Module 2 • Q19"], "originals": [{"ref": "Math Module 1 — Question 13", "difficulty": "Medium", "status": "Wrong", "time": "1 min 32 s", "prompt": "What is the slope of the graph of $y = \\frac{1}{3}(29x + 10) + 5x$ in the $xy$-plane?", "type": "numeric", "choices": null, "studentAns": "-14.68", "correctAns": "44/3 (or 14.66, 14.67)", "explanation": {"concept": "Rewriting a linear equation in slope-intercept form ($y = mx + b$) to identify the slope $m$.", "approach": "Distribute $\\frac{1}{3}$ across $(29x + 10)$ to get $y = \\frac{29}{3}x + \\frac{10}{3} + 5x$. Convert $5x$ to $\\frac{15}{3}x$ and combine like $x$-terms: $\\frac{29}{3} + \\frac{15}{3} = \\frac{44}{3} \\approx 14.67$.", "whyWrong": "The student entered $-14.68$, which has the opposite sign (negative instead of positive) and a slight rounding/arithmetic discrepancy.", "watchOut": "Check signs carefully when combining positive terms, and remember that on the Digital SAT you can enter exact fractions like <code>44/3</code> directly without risking decimal rounding errors."}}, {"ref": "Math Module 2 — Question 19", "difficulty": "Hard", "status": "Wrong (Answer Changed)", "time": "2 min 8 s", "prompt": "The graph of $7x + 2y = -31$ in the $xy$-plane has an $x$-intercept at $(a, 0)$ and a $y$-intercept at $(0, b)$, where $a$ and $b$ are constants. What is the value of $\\frac{b}{a}$?", "type": "mcq", "choices": ["A) $-\\frac{7}{2}$", "B) $-\\frac{2}{7}$", "C) $\\frac{2}{7}$", "D) $\\frac{7}{2}$"], "studentAns": "C", "correctAns": "D", "explanation": {"concept": "Finding $x$- and $y$-intercepts from standard form ($Ax + By = C$) and computing a ratio of constants.", "approach": "Set $y = 0$ to find $a$: $7a = -31 \\Rightarrow a = -\\frac{31}{7}$. Set $x = 0$ to find $b$: $2b = -31 \\Rightarrow b = -\\frac{31}{2}$. Then $\\frac{b}{a} = \\frac{-31/2}{-31/7} = \\frac{31}{2} \\cdot \\frac{7}{31} = \\frac{7}{2}$.", "whyWrong": "Choice C ($\\frac{2}{7}$) is the reciprocal $\\frac{a}{b}$ instead of $\\frac{b}{a}$ (or comes from dividing $2$ by $7$ instead of $7$ by $2$).", "watchOut": "Always double-check the numerator and denominator order in the target ratio ($\\frac{b}{a}$ vs $\\frac{a}{b}$) and notice that $-\\frac{b}{a}$ is actually the slope of the line ($m = -\\frac{7}{2}$), so $\\frac{b}{a} = -m = \\frac{7}{2}$!"}}], "practice": [{"level": 1, "type": "mcq", "prompt": "What is the slope of the line defined by $y = \\frac{1}{4}(12x - 8) + 2x$ in the $xy$-plane?", "choices": ["A) $3$", "B) $5$", "C) $14$", "D) $-5$"], "answer": "B", "steps": "Distribute $\\frac{1}{4}$: $y = 3x - 2 + 2x = 5x - 2$. The coefficient of $x$ is $5$.", "trap": "Forgetting to add the $+2x$ outside the parentheses (Choice A) or not distributing $\\frac{1}{4}$ to $12x$ (Choice C)."}, {"level": 1, "type": "numeric", "prompt": "If the graph of $5x - 4y = 40$ crosses the $x$-axis at $(a, 0)$ and the $y$-axis at $(0, b)$, what is the value of $a + b$?", "answer": "-2", "accepted": ["-2"], "steps": "For $(a, 0)$, set $y = 0$: $5a = 40 \\Rightarrow a = 8$. For $(0, b)$, set $x = 0$: $-4b = 40 \\Rightarrow b = -10$. Then $a + b = 8 + (-10) = -2$.", "trap": "Dropping the negative sign on $-4y = 40$, which gives $b = 10$ and $a + b = 18$."}, {"level": 1, "type": "mcq", "prompt": "Which of the following equations represents a line in the $xy$-plane with slope $\\frac{3}{5}$ and $y$-intercept $(0, -4)$?", "choices": ["A) $3x - 5y = 20$", "B) $3x + 5y = -20$", "C) $5x - 3y = 12$", "D) $3x - 5y = -4$"], "answer": "A", "steps": "Start with $y = \\frac{3}{5}x - 4$. Multiply all terms by $5$: $5y = 3x - 20 \\Rightarrow 3x - 5y = 20$.", "trap": "Choice D forgets to multiply the constant $-4$ by $5$ when clearing fractions."}, {"level": 2, "type": "numeric", "prompt": "What is the slope of the graph of $3y - 2x = \\frac{2}{5}(15x - 10) + 4y$ in the $xy$-plane?", "answer": "-8", "accepted": ["-8"], "steps": "Distribute on the right: $3y - 2x = 6x - 4 + 4y$. Subtract $3y$ from both sides: $-2x = 6x - 4 + y$. Isolate $y$: $y = -8x + 4$. The slope is $-8$.", "trap": "Getting $+8$ by moving $6x$ to the left without flipping its sign."}, {"level": 2, "type": "mcq", "prompt": "In the $xy$-plane, the line $9x + 4y = -53$ has $x$-intercept $(h, 0)$ and $y$-intercept $(0, k)$. What is the value of $\\frac{h}{k}$?", "choices": ["A) $-\\frac{9}{4}$", "B) $-\\frac{4}{9}$", "C) $\\frac{4}{9}$", "D) $\\frac{9}{4}$"], "answer": "C", "steps": "$h = -\\frac{53}{9}$ and $k = -\\frac{53}{4}$. Then $\\frac{h}{k} = \\frac{-53/9}{-53/4} = \\frac{4}{9}$.", "trap": "Notice $-53$ cancels out completely! Choice D computes $\\frac{k}{h}$ instead of $\\frac{h}{k}$."}, {"level": 2, "type": "mcq", "prompt": "A line passes through $(2, 7)$ and has an $x$-intercept that is twice its $y$-intercept (both nonzero). What is the slope of this line?", "choices": ["A) $-2$", "B) $-\\frac{1}{2}$", "C) $\\frac{1}{2}$", "D) $2$"], "answer": "B", "steps": "Let the $y$-intercept be $(0, b)$ and the $x$-intercept be $(2b, 0)$. The slope is $m = \\frac{0 - b}{2b - 0} = -\\frac{1}{2}$.", "trap": "Computing $\\frac{\\Delta x}{\\Delta y} = -2$ instead of $\\frac{\\Delta y}{\\Delta x} = -\\frac{1}{2}$."}, {"level": 2, "type": "numeric", "prompt": "The graph of $y = \\frac{1}{6}(14x + 9) - \\frac{2}{3}x$ is a line in the $xy$-plane. Express its slope as a fraction in simplest form.", "answer": "5/3", "accepted": ["5/3", "1.66", "1.67"], "steps": "Combine the $x$-coefficients: $\\frac{14}{6} - \\frac{2}{3} = \\frac{7}{3} - \\frac{2}{3} = \\frac{5}{3}$.", "trap": "Forgetting to distribute $\\frac{1}{6}$ to $14x$ before subtracting $\\frac{2}{3}x$."}, {"level": 3, "type": "mcq", "prompt": "For a nonzero constant $c$, the line $px + qy = c$ has $x$-intercept $(a, 0)$ and $y$-intercept $(0, b)$, where $p$ and $q$ are nonzero constants. Which expression is equal to $\\frac{b}{a}$?", "choices": ["A) $\\frac{q}{p}$", "B) $-\\frac{p}{q}$", "C) $\\frac{p}{q}$", "D) $-\\frac{q}{p}$"], "answer": "C", "steps": "Since $a = \\frac{c}{p}$ and $b = \\frac{c}{q}$, their ratio is $\\frac{b}{a} = \\frac{c/q}{c/p} = \\frac{p}{q}$. Notice that the slope is $-\\frac{p}{q}$, so $\\frac{b}{a}$ is the negative of the slope.", "trap": "Confusing $\\frac{b}{a}$ with the slope $-\\frac{p}{q}$ (Choice B)."}, {"level": 3, "type": "numeric", "prompt": "In the $xy$-plane, line $\\ell$ is perpendicular to the line $4x + 10y = 19$ and passes through $(0, -6)$. If $(k, 0)$ is the $x$-intercept of line $\\ell$, what is the value of $k$?", "answer": "2.4", "accepted": ["2.4", "12/5"], "steps": "The given line has slope $-\\frac{4}{10} = -\\frac{2}{5}$. Perpendicular slope is $m = \\frac{5}{2}$. Thus line $\\ell$ is $y = \\frac{5}{2}x - 6$. Setting $y = 0$: $\\frac{5}{2}k = 6 \\Rightarrow k = \\frac{12}{5} = 2.4$.", "trap": "Using the opposite slope $-\\frac{5}{2}$ instead of the negative reciprocal $+\\frac{5}{2}$."}, {"level": 3, "type": "mcq", "prompt": "The equation $\\frac{x}{m} + \\frac{y}{n} = 1$ defines a line in the $xy$-plane, where $m$ and $n$ are positive constants. If the area of the triangle formed by this line and the two coordinate axes is $24$, and the slope of the line is $-\\frac{3}{4}$, what is the value of $m + n$?", "choices": ["A) $7$", "B) $14$", "C) $21$", "D) $28$"], "answer": "B", "steps": "The intercepts are $(m, 0)$ and $(0, n)$. Slope is $-\\frac{n}{m} = -\\frac{3}{4} \\Rightarrow n = \\frac{3}{4}m$. Triangle area is $\\frac{1}{2}mn = 24 \\Rightarrow mn = 48$. Substitute: $m(\\frac{3}{4}m) = 48 \\Rightarrow m^2 = 64 \\Rightarrow m = 8$, so $n = 6$. Thus $m + n = 14$.", "trap": "Forgetting the $\\frac{1}{2}$ in the triangle area formula ($mn = 24$), which yields non-integer dimensions."}], "mixed": [{"type": "numeric", "prompt": "What is the slope of the line given by $2(3x - y) = \\frac{1}{2}(8x + 6) - 5y$?", "answer": "-2/3", "accepted": ["-2/3", "-0.66", "-0.67"], "steps": "Expand: $6x - 2y = 4x + 3 - 5y \\Rightarrow 3y = -2x + 3 \\Rightarrow y = -\\frac{2}{3}x + 1$. Slope is $-\\frac{2}{3}$."}, {"type": "mcq", "prompt": "Line $t$ has equation $-6x + 5y = 29$. If its $x$-intercept is $(r, 0)$ and its $y$-intercept is $(0, s)$, what is $\\frac{s}{r}$?", "choices": ["A) $-\\frac{6}{5}$", "B) $-\\frac{5}{6}$", "C) $\\frac{5}{6}$", "D) $\\frac{6}{5}$"], "answer": "B", "steps": "$r = -\\frac{29}{6}$ and $s = \\frac{29}{5}$. Therefore, $\\frac{s}{r} = \\frac{29/5}{-29/6} = -\\frac{6}{5}$."}, {"type": "numeric", "prompt": "A line in the $xy$-plane has $x$-intercept $(9, 0)$ and passes through $(3, 4)$. What is the $y$-coordinate of its $y$-intercept?", "answer": "6", "accepted": ["6"], "steps": "Slope $m = \\frac{4 - 0}{3 - 9} = -\\frac{4}{6} = -\\frac{2}{3}$. Using $y = -\\frac{2}{3}(x - 9)$, at $x = 0$, $y = 6$."}, {"type": "mcq", "prompt": "Which equation has the same $x$-intercept as $4x - 3y = 24$ and the same $y$-intercept as $2x + 5y = -15$?", "choices": ["A) $x - 2y = 6$", "B) $x + 2y = 6$", "C) $2x - y = 6$", "D) $2x + y = -6$"], "answer": "A", "steps": "First line's $x$-intercept: $4x = 24 \\Rightarrow (6, 0)$. Second line's $y$-intercept: $5y = -15 \\Rightarrow (0, -3)$. Check Choice A: at $y=0, x=6$; at $x=0, -2y=6 \\Rightarrow y=-3$."}, {"type": "numeric", "prompt": "If $y = \\frac{2}{7}(kx - 14) + 3x$ has a slope of $5$ in the $xy$-plane, what is the value of the constant $k$?", "answer": "7", "accepted": ["7"], "steps": "The slope is $\\frac{2}{7}k + 3 = 5 \\Rightarrow \\frac{2}{7}k = 2 \\Rightarrow k = 7$."}]}, {"id": "mod-linear-func", "domain": "Algebra", "title": "Linear Modeling & Rate Functions", "subtitle": "Constructing linear models from two points and multi-step rate equations", "badge": "2 Missed • High Priority", "origRefs": ["Module 1 • Q17", "Module 1 • Q22"], "originals": [{"ref": "Math Module 1 — Question 17", "difficulty": "Hard", "status": "Wrong (4 min 28 s)", "time": "4 min 28 s", "prompt": "An economist modeled the demand $Q$ for a certain product as a linear function of the selling price $P$. The demand was $20,000$ units when the selling price was $\\$40$ per unit, and the demand was $15,000$ units when the selling price was $\\$60$ per unit. Based on the model, what is the demand, in units, when the selling price is $\\$55$ per unit?", "type": "mcq", "choices": ["A) $16,250$", "B) $16,500$", "C) $16,750$", "D) $17,500$"], "studentAns": "C", "correctAns": "A", "explanation": {"concept": "Linear interpolation / finding a value from a linear model defined by two ordered pairs $(P, Q)$.", "approach": "Find the rate of change: when $P$ increases by $\\$20$ (from $40$ to $60$), $Q$ drops by $5,000$ (from $20,000$ to $15,000$), so the slope is $-250$ units per dollar. Since $\\$55$ is $\\$15$ above $\\$40$, $Q = 20,000 - 250(15) = 20,000 - 3,750 = 16,250$.", "whyWrong": "Choice C ($16,750$) comes from subtracting $250 \\times 13 = 3,250$ or making an arithmetic slip while computing $250 \\times 15 = 3,750$.", "watchOut": "Proportional shortcut: $\\$55$ is $\\frac{3}{4}$ of the way from $\\$40$ to $\\$60$ ($\\frac{55-40}{60-40} = \\frac{15}{20} = \\frac{3}{4}$). Take $\\frac{3}{4}$ of the $5,000$ drop ($3,750$) and subtract from $20,000$ without even needing to solve for the $y$-intercept $b$!"}}, {"ref": "Math Module 1 — Question 22", "difficulty": "Hard", "status": "Wrong", "time": "1 min 27 s", "prompt": "One gallon of paint will cover $220$ square feet of a surface. A room has a total wall area of $w$ square feet. Which equation represents the total amount of paint $P$, in gallons, needed to paint the walls of the room twice?", "type": "mcq", "choices": ["A) $P = \\frac{w}{110}$", "B) $P = 440w$", "C) $P = \\frac{w}{220}$", "D) $P = 220w$"], "studentAns": "D", "correctAns": "A", "explanation": {"concept": "Translating a unit-rate word problem into an algebraic equation with dimensional consistency.", "approach": "Painting wall area $w$ twice means covering $2w$ square feet. Since $1$ gallon covers $220\\text{ ft}^2$, gallons needed $= \\frac{\\text{Total Area}}{\\text{Coverage per Gallon}} = \\frac{2w}{220} = \\frac{w}{110}$.", "whyWrong": "Choice D ($P = 220w$) multiplies area by coverage rate (which yields $\\text{ft}^4/\\text{gal}$ instead of gallons) and overlooks painting the walls twice.", "watchOut": "Use a quick sanity check with numbers! If a room has $w = 220\\text{ ft}^2$, painting it once takes $1$ gallon and twice takes $2$ gallons. Plugging $w = 220$ into $P = \\frac{w}{110}$ gives $\\frac{220}{110} = 2$ gallons, whereas $P = 220(220) = 48,400$ gallons!"}}], "practice": [{"level": 1, "type": "mcq", "prompt": "One bag of grass seed covers $400$ square feet of lawn. A yard has an area of $a$ square feet. Which equation gives the number of bags $B$ needed to seed the yard three times?", "choices": ["A) $B = \\frac{3a}{400}$", "B) $B = \\frac{a}{1,200}$", "C) $B = 1,200a$", "D) $B = \\frac{400}{3a}$"], "answer": "A", "steps": "Total area seeded is $3a$. Divide by $400\\text{ ft}^2$ per bag: $B = \\frac{3a}{400}$.", "trap": "Choice B divides by $3$ instead of multiplying total area by $3$."}, {"level": 1, "type": "numeric", "prompt": "A linear function $f$ satisfies $f(10) = 50$ and $f(30) = 90$. What is the value of $f(25)$?", "answer": "80", "accepted": ["80"], "steps": "Slope $m = \\frac{90 - 50}{30 - 10} = \\frac{40}{20} = 2$. From $x = 10$ to $x = 25$ is $+15$ units, so $f(25) = 50 + 2(15) = 80$.", "trap": "Averaging $50$ and $90$ directly ($70$) without checking that $25$ is three-quarters of the way from $10$ to $30$."}, {"level": 1, "type": "mcq", "prompt": "A printer prints $45$ pages per minute. Which equation models the time $t$, in minutes, required to print $c$ copies of a $15$-page report?", "choices": ["A) $t = 3c$", "B) $t = \\frac{c}{3}$", "C) $t = 675c$", "D) $t = \\frac{3}{c}$"], "answer": "B", "steps": "Total pages $= 15c$. Time $t = \\frac{15c}{45} = \\frac{c}{3}$ minutes.", "trap": "Inverting the fraction to get $t = 3c$ (Choice A)."}, {"level": 2, "type": "numeric", "prompt": "A delivery drone's battery percentage $B$ decreases linearly with flight distance $d$, in miles. After flying $4$ miles, the battery is at $82\\%$. After flying $12$ miles, the battery is at $50\\%$. What is the battery percentage after flying $9$ miles?", "answer": "62", "accepted": ["62"], "steps": "Change in battery is $50 - 82 = -32\\%$ over $12 - 4 = 8$ miles, which is $-4\\%$ per mile. At $9$ miles ($5$ miles after mile $4$), $B = 82 - 4(5) = 62\\%$.", "trap": "Using $+4\\%$ instead of $-4\\%$, or computing from $0$ miles without finding the initial $98\\%$ charge first."}, {"level": 2, "type": "mcq", "prompt": "A landscaper charges a flat fee of $\\$75$ plus $\\$0.40$ per square foot of sod installed. If a rectangular patio of length $L$ feet and width $10$ feet requires two layers of sod, which equation models the total cost $C$, in dollars?", "choices": ["A) $C = 75 + 4L$", "B) $C = 75 + 8L$", "C) $C = 75 + 0.8L$", "D) $C = 83L$"], "answer": "B", "steps": "Area of one layer is $10L$. Two layers is $20L$ square feet. Cost $= 75 + 0.40(20L) = 75 + 8L$.", "trap": "Forgetting either the width of $10$ feet (Choice C) or the factor of $2$ for two layers (Choice A)."}, {"level": 2, "type": "mcq", "prompt": "For a linear function $g$, $g(-3) = 19$ and $g(5) = -5$. What is the value of $g(2)$?", "choices": ["A) $1$", "B) $4$", "C) $7$", "D) $-2$"], "answer": "B", "steps": "Slope $m = \\frac{-5 - 19}{5 - (-3)} = \\frac{-24}{8} = -3$. Moving from $x = -3$ to $x = 2$ is $+5$ units: $g(2) = 19 + (-3)(5) = 4$.", "trap": "Computing the denominator of slope as $5 - 3 = 2$ instead of $5 - (-3) = 8$."}, {"level": 2, "type": "numeric", "prompt": "A bottling machine fills $180$ bottles per hour. Each bottle holds $0.5$ liters of juice. How many hours $h$ does it take to bottle $w$ liters of juice if $w = 630$?", "answer": "7", "accepted": ["7"], "steps": "Volume bottled per hour is $180 \\times 0.5 = 90$ liters/hour. So $h = \\frac{w}{90} = \\frac{630}{90} = 7$ hours.", "trap": "Dividing $630$ by $180$ ($3.5$ hours) instead of multiplying $180$ by $0.5$ first."}, {"level": 3, "type": "mcq", "prompt": "A bakery's daily revenue $R$ is a linear function of the price $p$ of a pastry. When $p = \\$3.50$, $R = \\$840$. When $p = \\$5.00$, $R = \\$600$. At what price $p$, in dollars, would the model predict a revenue of $\\$0$?", "choices": ["A) $\\$7.25$", "B) $\\$8.00$", "C) $\\$8.75$", "D) $\\$9.50$"], "answer": "C", "steps": "Slope $= \\frac{600 - 840}{5.00 - 3.50} = \\frac{-240}{1.50} = -160$ dollars of revenue per $\\$1$ price increase. To drop the remaining $\\$600$ to $\\$0$, price must rise by $\\frac{600}{160} = \\$3.75$ above $\\$5.00$, giving $\\$8.75$.", "trap": "Adding $\\$3.75$ to $\\$3.50$ (giving $\\$7.25$, Choice A) instead of adding it to $\\$5.00$."}, {"level": 3, "type": "mcq", "prompt": "A fabric roll contains $y$ yards of cloth. One curtain requires $f$ feet of cloth, and each window needs $2$ curtains. Which expression represents the maximum number of windows $W$ that can be outfitted from $3$ identical rolls of fabric? ($1\\text{ yard} = 3\\text{ feet}$)", "choices": ["A) $\\frac{9y}{2f}$", "B) $\\frac{2y}{9f}$", "C) $\\frac{y}{6f}$", "D) $\\frac{3y}{2f}$"], "answer": "A", "steps": "Total fabric in feet $= 3\\text{ rolls} \\times y\\text{ yd/roll} \\times 3\\text{ ft/yd} = 9y\\text{ feet}$. Each window needs $2f\\text{ feet}$. Thus $W = \\frac{9y}{2f}$.", "trap": "Dividing by $3$ instead of multiplying by $3$ when converting yards to feet (Choice D)."}, {"level": 3, "type": "numeric", "prompt": "In the $xy$-plane, the points $(a, 14)$, $(a + 6, 5)$, and $(a + 10, k)$ all lie on the same line, where $a$ and $k$ are constants. What is the value of $k$?", "answer": "-1", "accepted": ["-1"], "steps": "From $(a, 14)$ to $(a + 6, 5)$, $\\Delta x = 6$ and $\\Delta y = -9$, so slope $m = -\\frac{9}{6} = -1.5$. From $(a + 6, 5)$ to $(a + 10, k)$, $\\Delta x = 4$, so $k = 5 + (-1.5)(4) = 5 - 6 = -1$.", "trap": "Thinking you need to solve for $a$ first—$a$ cancels out completely in $\\Delta x$!"}], "mixed": [{"type": "numeric", "prompt": "A linear function $h$ has $h(4) = 11$ and $h(12) = 27$. What is the value of $h(7)$?", "answer": "17", "accepted": ["17"], "steps": "Slope $m = \\frac{27 - 11}{12 - 4} = 2$. $h(7) = 11 + 2(7 - 4) = 17$."}, {"type": "mcq", "prompt": "One box of tiles covers $18$ square feet. A contractor needs to tile two identical rectangular floors, each of area $A$ square feet. Which equation represents the number of boxes $N$ required?", "choices": ["A) $N = \\frac{A}{9}$", "B) $N = \\frac{A}{36}$", "C) $N = 9A$", "D) $N = 36A$"], "answer": "A", "steps": "Total area $= 2A$. Boxes needed $N = \\frac{2A}{18} = \\frac{A}{9}$."}, {"type": "numeric", "prompt": "Water drains from a tank at a constant rate. After $3$ minutes, $410$ liters remain; after $11$ minutes, $250$ liters remain. How many liters were in the tank at $0$ minutes?", "answer": "470", "accepted": ["470"], "steps": "Rate $= \\frac{250 - 410}{11 - 3} = -20$ L/min. At $t = 0$, $410 + 20(3) = 470$ liters."}, {"type": "mcq", "prompt": "A car travels at a constant speed of $s$ miles per hour. Which expression gives the number of minutes it takes the car to travel $d$ miles?", "choices": ["A) $\\frac{60d}{s}$", "B) $\\frac{d}{60s}$", "C) $\\frac{60s}{d}$", "D) $\\frac{ds}{60}$"], "answer": "A", "steps": "Hours $= \\frac{d}{s}$. Multiply by $60$ to convert hours to minutes: $\\frac{60d}{s}$."}, {"type": "numeric", "prompt": "A linear model predicts that when temperature $T = 15^\\circ\\text{C}$, ice cream sales $S = \\$320$, and when $T = 35^\\circ\\text{C}$, $S = \\$720$. What are the predicted sales, in dollars, when $T = 28^\\circ\\text{C}$?", "answer": "580", "accepted": ["580"], "steps": "Slope $= \\frac{720 - 320}{35 - 15} = 20$ dollars per degree. At $T = 28$, $S = 320 + 20(13) = 580$."}]}, {"id": "mod-systems", "domain": "Algebra", "title": "Systems of Linear Equations", "subtitle": "Word-problem modeling, elimination, and no-solution parallel conditions", "badge": "4 Missed • Critical Focus", "origRefs": ["Module 2 • Q5", "Module 2 • Q7", "Module 2 • Q13", "Module 2 • Q18"], "originals": [{"ref": "Math Module 2 — Question 5", "difficulty": "Medium", "status": "Not Answered", "time": "2 min 16 s", "prompt": "Ellen bought two types of snack bags for a school event. Each box of chips Ellen bought contained $24$ bags and cost $\\$11$. Each box of crackers Ellen bought contained $16$ bags and cost $\\$9$. It cost Ellen $\\$497$ before tax to buy $968$ bags. If $x$ is the number of boxes of chips and $y$ is the number of boxes of crackers that Ellen bought, which of the following systems of equations represents this situation?", "type": "mcq", "choices": ["A) $11x + 16y = 968$ and $24x + 9y = 497$", "B) $11x + 9y = 968$ and $24x + 16y = 497$", "C) $11x + 9y = 497$ and $24x + 16y = 968$", "D) $9x + 11y = 497$ and $16x + 24y = 968$"], "studentAns": "Not answered", "correctAns": "C", "explanation": {"concept": "Translating two distinct total constraints (total cost and total quantity) into a system of two linear equations.", "approach": "Match units in each equation: Cost equation (dollars): $11x + 9y = 497$. Quantity equation (bags): $24x + 16y = 968$.", "whyWrong": "Left blank after 2 min 16 s.", "watchOut": "Check units across every term in an equation! Dollars ($11x + 9y$) must equal dollars ($497$), and bags ($24x + 16y$) must equal bags ($968$)."}}, {"ref": "Math Module 2 — Question 7", "difficulty": "Medium", "status": "Not Answered", "time": "2 min 2 s", "prompt": "$\\frac{1}{2}y = 4$<br>$x - \\frac{1}{2}y = 2$<br><br>The system of equations above has solution $(x, y)$. What is the value of $x$?", "type": "mcq", "choices": ["A) $3$", "B) $\\frac{7}{2}$", "C) $4$", "D) $6$"], "studentAns": "Not answered", "correctAns": "D", "explanation": {"concept": "Solving a system of two linear equations using direct substitution or elimination.", "approach": "Since $\\frac{1}{2}y = 4$, substitute $4$ directly in place of $\\frac{1}{2}y$ in the second equation: $x - 4 = 2 \\Rightarrow x = 6$ (or simply add the two equations together to cancel $\\frac{1}{2}y$).", "whyWrong": "Left blank after 2 min 2 s.", "watchOut": "You don't even need to solve for $y = 8$ first! Notice the entire block $\\frac{1}{2}y$ appears in both equations—substitute $\\frac{1}{2}y = 4$ as a single chunk."}}, {"ref": "Math Module 2 — Question 13", "difficulty": "Hard", "status": "Not Answered", "time": "19 s", "prompt": "$4x - 6y = 10y + 2$<br>$ty = \\frac{1}{2} + 2x$<br><br>In the given system of equations, $t$ is a constant. If the system has no solution, what is the value of $t$?", "type": "numeric", "choices": null, "studentAns": "Not answered", "correctAns": "8", "explanation": {"concept": "Finding an unknown coefficient so that a linear system has no solution (parallel lines with identical slopes and different $y$-intercepts).", "approach": "Rewrite both equations in standard $Ax + By = C$ form:<br>1) $4x - 16y = 2$<br>2) $-2x + ty = \\frac{1}{2}$ (or multiply by $-2$: $4x - 2ty = -1$).<br>Match the $x$- and $y$-coefficients: $-2t = -16 \\Rightarrow t = 8$ (while constants $2 \\neq -1$, confirming no solution).", "whyWrong": "Left blank (ran low on time at 19 s).", "watchOut": "Always collect like variables on the same side first! Notice $-6y$ on the left and $10y$ on the right combine to $-16y$, not $-6y$."}}, {"ref": "Math Module 2 — Question 18", "difficulty": "Hard", "status": "Wrong (Marked as a Guess)", "time": "1 min 11 s", "prompt": "Line $h$ in the $xy$-plane passes through $(-6, 0)$ and $(0, -9)$. Line $k$ (not shown) is defined by $sx + 48y = t$, where $s$ and $t$ are constants. If line $k$ is graphed in this $xy$-plane, the result is a system of two linear equations that has no solution. Which of the following is NOT a possible value of $t$?", "type": "mcq", "choices": ["A) $-432$", "B) $-9$", "C) $72$", "D) $288$"], "studentAns": "C", "correctAns": "A", "explanation": {"concept": "Distinguishing between no solution (parallel, distinct $y$-intercepts) and infinitely many solutions (identical lines).", "approach": "From the graph, line $h$ has $y$-intercept $(0, -9)$. For line $k$ ($sx + 48y = t$), setting $x = 0$ gives $48y = t \\Rightarrow y = \\frac{t}{48}$. If the system has NO solution, line $k$ CANNOT have the same $y$-intercept as line $h$, so $\\frac{t}{48} \\neq -9 \\Rightarrow t \\neq -432$.", "whyWrong": "Choice C ($72$) is the value of $s$ (since slope of $h$ is $-\\frac{9}{6} = -\\frac{3}{2} = -\\frac{s}{48} \\Rightarrow s = 72$), not the forbidden value of $t$.", "watchOut": "Read the target variable carefully: $s$ controls the slope (must match line $h$), whereas $t$ controls the $y$-intercept (must NOT match line $h$)."}}], "practice": [{"level": 1, "type": "mcq", "prompt": "A theater sold $210$ tickets for a play. Adult tickets cost $\\$14$ each and student tickets cost $\\$8$ each, generating $\\$2,340$ in total ticket sales. If $a$ represents the number of adult tickets and $s$ represents the number of student tickets, which system represents this situation?", "choices": ["A) $a + s = 210$ and $14a + 8s = 2,340$", "B) $a + s = 2,340$ and $14a + 8s = 210$", "C) $14a + s = 210$ and $a + 8s = 2,340$", "D) $8a + 14s = 2,340$ and $a + s = 210$"], "answer": "A", "steps": "Total tickets: $a + s = 210$. Total revenue: $14a + 8s = 2,340$.", "trap": "Swapping the dollar total and ticket count total (Choice B)."}, {"level": 1, "type": "numeric", "prompt": "If $3y = 15$ and $2x + 3y = 29$, what is the value of $x$?", "answer": "7", "accepted": ["7"], "steps": "Substitute $3y = 15$ directly into the second equation: $2x + 15 = 29 \\Rightarrow 2x = 14 \\Rightarrow x = 7$.", "trap": "Solving for $y = 5$ and accidentally entering $5$ instead of $x = 7$."}, {"level": 1, "type": "mcq", "prompt": "For what value of $k$ does the system of equations $3x - 5y = 12$ and $6x - ky = 20$ have no solution?", "choices": ["A) $-10$", "B) $-5$", "C) $5$", "D) $10$"], "answer": "D", "steps": "The second equation's $x$-coefficient ($6$) is twice the first's ($3$). For parallel lines, the $y$-coefficient must also be twice $-5$, so $-k = -10 \\Rightarrow k = 10$. (Since $20 \\neq 24$, they don't overlap.)", "trap": "Sign error: choosing $-10$ (Choice A) when there is already a minus sign in $-ky$."}, {"level": 2, "type": "numeric", "prompt": "In the system below, $a$ is a constant. If the system has no solution, what is the value of $a$?<br>$5x + 3y = 14 - 9y$<br>$ax - 18y = 7$", "answer": "-7.5", "accepted": ["-7.5", "-15/2"], "steps": "First equation: $5x + 12y = 14$. Second equation: $ax - 18y = 7$. Set ratios equal: $\\frac{a}{5} = \\frac{-18}{12} = -\\frac{3}{2} \\Rightarrow a = -\\frac{15}{2} = -7.5$.", "trap": "Forgetting to add $9y$ to $3y$ on the first equation, which gives $3y$ instead of $12y$."}, {"level": 2, "type": "mcq", "prompt": "A caterer orders trays of sandwiches and trays of wraps. Each sandwich tray serves $12$ people and costs $\\$38$. Each wrap tray serves $10$ people and costs $\\$32$. The caterer spends $\\$536$ on trays that serve $168$ people. Which system models the number of sandwich trays $s$ and wrap trays $w$?", "choices": ["A) $38s + 32w = 536$ and $12s + 10w = 168$", "B) $38s + 12w = 536$ and $32s + 10w = 168$", "C) $12s + 10w = 536$ and $38s + 32w = 168$", "D) $32s + 38w = 536$ and $10s + 12w = 168$"], "answer": "A", "steps": "Cost equation: $38s + 32w = 536$. People served equation: $12s + 10w = 168$.", "trap": "Mixing sandwich attributes into one equation and wrap attributes into the other (Choice B)."}, {"level": 2, "type": "numeric", "prompt": "What is the value of $y$ in the solution $(x, y)$ to the system:<br>$\\frac{3}{4}x - 2y = 5$<br>$\\frac{3}{4}x + 5y = 26$", "answer": "3", "accepted": ["3"], "steps": "Subtract the first equation from the second to eliminate $\\frac{3}{4}x$: $7y = 21 \\Rightarrow y = 3$.", "trap": "Adding the two equations instead of subtracting them."}, {"level": 2, "type": "mcq", "prompt": "Line $p$ has equation $2x + 3y = 18$. Line $q$ has equation $4x + 6y = c$. If the system formed by lines $p$ and $q$ has no solution, which of the following CANNOT be the value of $c$?", "choices": ["A) $0$", "B) $18$", "C) $36$", "D) $54$"], "answer": "C", "steps": "Multiplying line $p$ by $2$ gives $4x + 6y = 36$. If $c = 36$, the two equations represent the exact same line (infinitely many solutions, not zero solutions). Thus $c \\neq 36$.", "trap": "Choosing $18$ (Choice B) because $18$ is the constant in the first equation before multiplying by $2$."}, {"level": 3, "type": "mcq", "prompt": "Line $m$ in the $xy$-plane passes through $(4, 0)$ and $(0, -6)$. Line $n$ is defined by $rx + 18y = k$, where $r$ and $k$ are constants. If the system of equations for lines $m$ and $n$ has no solution, which of the following CANNOT be the value of $k$?", "choices": ["A) $-108$", "B) $-27$", "C) $27$", "D) $108$"], "answer": "A", "steps": "Line $m$ has $y$-intercept $(0, -6)$. Line $n$ has $y$-intercept $(0, \\frac{k}{18})$. For no solution, $\\frac{k}{18} \\neq -6 \\Rightarrow k \\neq -108$.", "trap": "Solving for $r$ instead: slope of $m$ is $\\frac{6}{4} = \\frac{3}{2}$, so $-\\frac{r}{18} = \\frac{3}{2} \\Rightarrow r = -27$ (Choice B)."}, {"level": 3, "type": "numeric", "prompt": "In the system below, $p$ and $q$ are constants. If the system has infinitely many solutions, what is the value of $\\frac{p}{q}$?<br>$6x - 9y = 15$<br>$px + qy = 25$", "answer": "-2/3", "accepted": ["-2/3", "-0.66", "-0.67"], "steps": "For infinitely many solutions, the ratios of coefficients match: $\\frac{p}{6} = \\frac{q}{-9} = \\frac{25}{15} = \\frac{5}{3}$. So $p = 10$ and $q = -15$. Then $\\frac{p}{q} = \\frac{10}{-15} = -\\frac{2}{3}$. (Shortcut: $\\frac{p}{q}$ must equal $\\frac{6}{-9} = -\\frac{2}{3}$ directly!)", "trap": "Notice you don't even need $25$ or $15$ to find $\\frac{p}{q}$—parallel lines always share the ratio $\\frac{A_1}{B_1} = \\frac{A_2}{B_2}$."}, {"level": 3, "type": "mcq", "prompt": "How many solutions does the system $4(x - 3) + 2y = 2(2x + y - 6)$ and $3x - y = 9$ have?", "choices": ["A) Zero", "B) Exactly one", "C) Exactly two", "D) Infinitely many"], "answer": "D", "steps": "Expand the first equation: $4x - 12 + 2y = 4x + 2y - 12$, which simplifies to $0 = 0$ (an identity true for every pair $(x, y)$). Therefore, every point on the second line $3x - y = 9$ satisfies the system, meaning there are infinitely many solutions.", "trap": "Assuming one solution (Choice B) or zero solutions (Choice A) when the first equation collapses to $0 = 0$."}], "mixed": [{"type": "numeric", "prompt": "If the system $7x - 4y = 11$ and $21x - ky = 30$ has no solution, what is the value of $k$?", "answer": "12", "accepted": ["12"], "steps": "Ratio of $x$-coefficients is $\\frac{21}{7} = 3$, so $k = 3(4) = 12$."}, {"type": "mcq", "prompt": "If $\\frac{2}{3}x = 10$ and $\\frac{2}{3}x + 4y = 34$, what is the value of $y$?", "choices": ["A) $4$", "B) $6$", "C) $15$", "D) $24$"], "answer": "B", "steps": "Substitute $\\frac{2}{3}x = 10$: $10 + 4y = 34 \\Rightarrow 4y = 24 \\Rightarrow y = 6$."}, {"type": "mcq", "prompt": "A store sells small candles for $\\$6$ and large candles for $\\$13$. A customer buys $15$ candles for $\\$132$. Which system gives the number of small candles $s$ and large candles $L$?", "choices": ["A) $s + L = 15$ and $6s + 13L = 132$", "B) $s + L = 132$ and $6s + 13L = 15$", "C) $13s + 6L = 132$ and $s + L = 15$", "D) $6s + 13L = 15$ and $s + L = 132$"], "answer": "A", "steps": "Count equation: $s + L = 15$. Cost equation: $6s + 13L = 132$."}, {"type": "mcq", "prompt": "Line $a$ has $y$-intercept $(0, 5)$ and slope $2$. Line $b$ has equation $-6x + 3y = d$. If the system has no solution, which value CANNOT equal $d$?", "choices": ["A) $-15$", "B) $5$", "C) $15$", "D) $30$"], "answer": "C", "steps": "Line $b$ has $y$-intercept $(0, \\frac{d}{3})$. Since $\\frac{d}{3} \\neq 5$, $d \\neq 15$."}, {"type": "numeric", "prompt": "If $2x + 5y = 19$ and $6x + 15y = c$ has infinitely many solutions, what is the value of $c$?", "answer": "57", "accepted": ["57"], "steps": "Multiply the first equation by $3$: $6x + 15y = 57$, so $c = 57$."}]}, {"id": "mod-equiv-exp", "domain": "Advanced Math", "title": "Quadratic & Polynomial Structure", "subtitle": "Completing the square, polynomial expansion, rational factoring, and quartic structure", "badge": "4 Missed • Critical Focus", "origRefs": ["Module 2 • Q4", "Module 2 • Q15", "Module 2 • Q16", "Module 2 • Q20"], "originals": [{"ref": "Math Module 2 — Question 4", "difficulty": "Medium", "status": "Wrong", "time": "1 min 1 s", "prompt": "$x^2 + 6x + 4$<br><br>Which of the following is equivalent to the expression above?", "type": "mcq", "choices": ["A) $(x + 3)^2 + 5$", "B) $(x + 3)^2 - 5$", "C) $(x - 3)^2 + 5$", "D) $(x - 3)^2 - 5$"], "studentAns": "C", "correctAns": "B", "explanation": {"concept": "Rewriting a quadratic expression in vertex form $a(x - h)^2 + k$ by completing the square.", "approach": "Take half of $+6$ (which is $+3$) to form $(x + 3)^2 = x^2 + 6x + 9$. Since we added $9$, subtract $9$ to stay balanced: $(x + 3)^2 + 4 - 9 = (x + 3)^2 - 5$.", "whyWrong": "Choice C ($(x - 3)^2 + 5$) flips both signs: $(x - 3)^2$ produces $-6x$ instead of $+6x$, and $+5$ adds $9$ instead of subtracting $9$.", "watchOut": "Quick check: plug $x = 0$ into the original expression ($0 + 0 + 4 = 4$). In Choice B, $(3)^2 - 5 = 4$; in Choice C, $(-3)^2 + 5 = 14 \\neq 4$."}}, {"ref": "Math Module 2 — Question 15", "difficulty": "Hard", "status": "Not Answered", "time": "7 s", "prompt": "The expression $(3x - 23)(19x + 6)$ is equivalent to the expression $ax^2 + bx + c$, where $a$, $b$, and $c$ are constants. What is the value of $b$?", "type": "numeric", "choices": null, "studentAns": "Not answered", "correctAns": "-419", "explanation": {"concept": "Expanding binomials and isolating a specific linear coefficient without wasting time on unneeded terms.", "approach": "The $x$-term $bx$ comes strictly from the Outer and Inner products: $(3x)(6) + (-23)(19x) = 18x - 437x = -419x$. So $b = -419$.", "whyWrong": "Left blank (only 7 s spent on screen near the end of the module).", "watchOut": "You don't need $a = 57$ or $c = -138$! Computing only Outer + Inner saves critical seconds on hard Module 2 items."}}, {"ref": "Math Module 2 — Question 16", "difficulty": "Hard", "status": "Not Answered", "time": "31 s", "prompt": "$f(x) = x^3 - 9x$<br>$g(x) = x^2 - 2x - 3$<br><br>Which of the following expressions is equivalent to $\\frac{f(x)}{g(x)}$ for $x > 3$?", "type": "mcq", "choices": ["A) $\\frac{1}{x + 1}$", "B) $\\frac{x + 3}{x + 1}$", "C) $\\frac{x(x - 3)}{x + 1}$", "D) $\\frac{x(x + 3)}{x + 1}$"], "studentAns": "Not answered", "correctAns": "D", "explanation": {"concept": "Factoring polynomials (GCF, difference of squares, quadratic trinomial) to simplify rational expressions.", "approach": "Factor numerator: $x^3 - 9x = x(x^2 - 9) = x(x + 3)(x - 3)$. Factor denominator: $x^2 - 2x - 3 = (x - 3)(x + 1)$. Cancel $(x - 3)$ (valid since $x > 3$) to get $\\frac{x(x + 3)}{x + 1}$.", "whyWrong": "Left blank after 31 s.", "watchOut": "Alternative SAT strategy: plug in $x = 4$! $f(4) = 64 - 36 = 28$, $g(4) = 16 - 8 - 3 = 5$, so $\\frac{f(4)}{g(4)} = \\frac{28}{5}$. Only Choice D gives $\\frac{4(7)}{5} = \\frac{28}{5}$!"}}, {"ref": "Math Module 2 — Question 20", "difficulty": "Hard", "status": "Not Answered (Longest Question: 7 min 46 s)", "time": "7 min 46 s", "prompt": "The expression $6x^4 + 31x^2 + 35$ can be rewritten as $(3x^2 + a)(2x^2 + b)$, where $a$ and $b$ are positive integers, or as $(3x^2 + c)(2x^2 + d)$, where $c$ and $d$ are positive nonintegers. What is the value of $a + c$?", "type": "numeric", "choices": null, "studentAns": "Not answered", "correctAns": "15.5 (or 31/2)", "explanation": {"concept": "Equating coefficients of quadratic-in-form polynomials and using Vieta's sum-of-roots shortcut.", "approach": "Expanding $(3x^2 + k)(2x^2 + m) = 6x^4 + (3m + 2k)x^2 + km$. Matching coefficients gives $km = 35 \\Rightarrow m = \\frac{35}{k}$, and $3(\\frac{35}{k}) + 2k = 31 \\Rightarrow 2k^2 - 31k + 105 = 0$. The two roots of this quadratic ARE $a$ and $c$!", "whyWrong": "Spent 7 min 46 s without entering a final value.", "watchOut": "HUGE SAT SHORTCUT (Vieta's Formula): Since $a$ and $c$ are the two solutions to $2k^2 - 31k + 105 = 0$, you don't even have to factor $2k^2 - 31k + 105 = 0$! The sum of the roots of $Ak^2 + Bk + C = 0$ is always $-\\frac{B}{A} = -\\frac{-31}{2} = \\frac{31}{2} = 15.5$!"}}], "practice": [{"level": 1, "type": "mcq", "prompt": "Which of the following is equivalent to $x^2 - 8x + 10$?", "choices": ["A) $(x - 4)^2 - 6$", "B) $(x - 4)^2 + 6$", "C) $(x + 4)^2 - 6$", "D) $(x - 8)^2 - 54$"], "answer": "A", "steps": "Half of $-8$ is $-4$: $(x - 4)^2 = x^2 - 8x + 16$. Subtract $6$ to get $10$: $(x - 4)^2 - 6$.", "trap": "Adding $6$ instead of subtracting $6$ (Choice B)."}, {"level": 1, "type": "numeric", "prompt": "When $(4x - 7)(5x + 3)$ is expanded into the form $ax^2 + bx + c$, what is the value of $b$?", "answer": "-23", "accepted": ["-23"], "steps": "Outer + Inner: $(4x)(3) + (-7)(5x) = 12x - 35x = -23x$, so $b = -23$.", "trap": "Getting $+23$ by reversing the subtraction."}, {"level": 1, "type": "mcq", "prompt": "Which expression is equivalent to $\\frac{x^2 - 16}{x^2 + 6x + 8}$ for $x > 0$?", "choices": ["A) $\\frac{x - 4}{x + 2}$", "B) $\\frac{x + 4}{x + 2}$", "C) $\\frac{x - 4}{x - 2}$", "D) $-\\frac{2}{x + 1}$"], "answer": "A", "steps": "Numerator: $(x - 4)(x + 4)$. Denominator: $(x + 4)(x + 2)$. Cancel $(x + 4)$ to leave $\\frac{x - 4}{x + 2}$.", "trap": "Canceling $x^2$ terms individually instead of factoring first."}, {"level": 2, "type": "mcq", "prompt": "Which of the following is equivalent to $2x^2 + 12x + 11$?", "choices": ["A) $2(x + 3)^2 - 7$", "B) $2(x + 3)^2 + 2$", "C) $2(x + 6)^2 - 61$", "D) $2(x + 3)^2 - 18$"], "answer": "A", "steps": "Factor $2$ from the first two terms: $2(x^2 + 6x) + 11 = 2((x + 3)^2 - 9) + 11 = 2(x + 3)^2 - 18 + 11 = 2(x + 3)^2 - 7$.", "trap": "Forgetting to multiply $-9$ by the leading factor $2$ (which leads to $11 - 9 = +2$, Choice B)."}, {"level": 2, "type": "numeric", "prompt": "If $(2x - 11)(7x + k) = 14x^2 - 61x - 88$ for all values of $x$, what is the value of $k$?", "answer": "8", "accepted": ["8"], "steps": "The constant term is $-11k = -88 \\Rightarrow k = 8$. Check $x$-term: $2(8) - 11(7) = 16 - 77 = -61$.", "trap": "Sign error giving $k = -8$."}, {"level": 2, "type": "mcq", "prompt": "For $x > 5$, which expression is equivalent to $\\frac{2x^3 - 50x}{x^2 - 3x - 10}$?", "choices": ["A) $\\frac{2x(x + 5)}{x + 2}$", "B) $\\frac{2x(x - 5)}{x + 2}$", "C) $\\frac{2(x + 5)}{x + 2}$", "D) $\\frac{2x(x + 5)}{x - 2}$"], "answer": "A", "steps": "Numerator: $2x(x^2 - 25) = 2x(x - 5)(x + 5)$. Denominator: $(x - 5)(x + 2)$. Cancel $(x - 5)$: $\\frac{2x(x + 5)}{x + 2}$.", "trap": "Forgetting the factor of $x$ in the GCF $2x$ (Choice C)."}, {"level": 2, "type": "numeric", "prompt": "The expression $x^2 + bx + 20$ can be written as $(x - 4)^2 + k$, where $b$ and $k$ are constants. What is the value of $b + k$?", "answer": "-4", "accepted": ["-4"], "steps": "Expand $(x - 4)^2 + k = x^2 - 8x + 16 + k$. Match coefficients: $b = -8$ and $16 + k = 20 \\Rightarrow k = 4$. Thus $b + k = -8 + 4 = -4$.", "trap": "Setting $b = +8$ instead of $-8$."}, {"level": 3, "type": "numeric", "prompt": "The expression $10x^4 + 29x^2 + 21$ can be rewritten as $(5x^2 + a)(2x^2 + b)$, where $a$ and $b$ are positive integers, or as $(5x^2 + c)(2x^2 + d)$, where $c$ and $d$ are positive nonintegers. What is the value of $a + c$?", "answer": "14.5", "accepted": ["14.5", "29/2"], "steps": "Expanding $(5x^2 + k)(2x^2 + m)$ gives $10x^4 + (5m + 2k)x^2 + km$. Matching coefficients yields $km = 21$ and $5(\\frac{21}{k}) + 2k = 29 \\Rightarrow 2k^2 - 29k + 105 = 0$, which factors as $(k - 7)(2k - 15) = 0$. Thus $a = 7$ (integer) and $c = \\frac{15}{2} = 7.5$ (noninteger). Their sum is $a + c = 7 + 7.5 = 14.5$ (or $\\frac{29}{2}$ via Vieta's formula).", "trap": "Finding $b + d = 3 + 2.8 = 5.8$ instead of $a + c = 14.5$."}, {"level": 3, "type": "numeric", "prompt": "The expression $6x^4 + 25x^2 + 14$ can be rewritten as $(3x^2 + a)(2x^2 + b)$, where $a$ and $b$ are positive integers, or as $(3x^2 + c)(2x^2 + d)$, where $c$ and $d$ are positive nonintegers. What is the value of $a + c$?", "answer": "12.5", "accepted": ["12.5", "25/2"], "steps": "Expand $(3x^2 + k)(2x^2 + m) = 6x^4 + (3m + 2k)x^2 + km$. Here $km = 14$ and $3(\\frac{14}{k}) + 2k = 25 \\Rightarrow 2k^2 - 25k + 42 = 0$, which factors as $(k - 2)(2k - 21) = 0$. Thus $a = 2$ (integer) and $c = \\frac{21}{2} = 10.5$ (noninteger). Their sum is $a + c = 2 + 10.5 = 12.5$ (or $\\frac{25}{2}$ via Vieta's formula!).", "trap": "Solving for $b + d$ instead of $a + c$."}, {"level": 3, "type": "mcq", "prompt": "If $\\frac{x^2 + kx - 12}{x - 3} = x + 4$ for all $x \\neq 3$, what is the value of $k$?", "choices": ["A) $-1$", "B) $1$", "C) $7$", "D) $-7$"], "answer": "B", "steps": "Multiply both sides by $(x - 3)$: $x^2 + kx - 12 = (x + 4)(x - 3) = x^2 + x - 12$. Matching coefficients gives $k = 1$.", "trap": "Adding $4 + 3 = 7$ instead of $4 - 3 = 1$."}], "mixed": [{"type": "mcq", "prompt": "Which expression is equivalent to $x^2 - 10x + 19$?", "choices": ["A) $(x - 5)^2 - 6$", "B) $(x - 5)^2 + 6$", "C) $(x + 5)^2 - 6$", "D) $(x - 10)^2 - 81$"], "answer": "A", "steps": "$(x - 5)^2 - 6 = x^2 - 10x + 25 - 6 = x^2 - 10x + 19$."}, {"type": "numeric", "prompt": "In the expansion of $(5x - 12)(8x + 3) = ax^2 + bx + c$, what is the value of $b$?", "answer": "-81", "accepted": ["-81"], "steps": "$b = (5)(3) + (-12)(8) = 15 - 96 = -81$."}, {"type": "mcq", "prompt": "For $x > 4$, which expression is equivalent to $\\frac{x^3 - 16x}{x^2 - 2x - 8}$?", "choices": ["A) $\\frac{x(x + 4)}{x + 2}$", "B) $\\frac{x(x - 4)}{x + 2}$", "C) $\\frac{x + 4}{x + 2}$", "D) $\\frac{x(x + 4)}{x - 2}$"], "answer": "A", "steps": "$\\frac{x(x - 4)(x + 4)}{(x - 4)(x + 2)} = \\frac{x(x + 4)}{x + 2}$."}, {"type": "numeric", "prompt": "If $6x^4 + 29x^2 + 28 = (3x^2 + a)(2x^2 + b)$ with integers $a, b > 0$ and also $(3x^2 + c)(2x^2 + d)$ with nonintegers $c, d > 0$, what is $a + c$?", "answer": "14.5", "accepted": ["14.5", "29/2"], "steps": "$3(\\frac{28}{k}) + 2k = 29 \\Rightarrow 2k^2 - 29k + 84 = 0$. By Vieta's formula, $a + c = \\frac{29}{2} = 14.5$."}, {"type": "mcq", "prompt": "Which expression is equivalent to $3(x - 2)^2 + 5$?", "choices": ["A) $3x^2 - 12x + 17$", "B) $3x^2 - 6x + 17$", "C) $3x^2 - 12x + 9$", "D) $9x^2 - 36x + 41$"], "answer": "A", "steps": "$3(x^2 - 4x + 4) + 5 = 3x^2 - 12x + 12 + 5 = 3x^2 - 12x + 17$."}]}, {"id": "mod-nonlinear-func", "domain": "Advanced Math", "title": "Nonlinear Functions: Exponential & Absolute Value", "subtitle": "Exponential growth modeling ($n = ab^t$) and evaluating absolute value functions with negative parameters", "badge": "2 Missed • High Priority", "origRefs": ["Module 1 • Q20", "Module 2 • Q3"], "originals": [{"ref": "Math Module 1 — Question 20", "difficulty": "Hard", "status": "Not Answered", "time": "20 s", "prompt": "The function $g$ is defined by $g(x) = \\frac{|x|}{a} - 14$, where $a < 0$. What is the product of $g(15a)$ and $g(7a)$?", "type": "numeric", "choices": null, "studentAns": "Not answered", "correctAns": "609", "explanation": {"concept": "Evaluating absolute value expressions involving an unknown negative constant ($a < 0$).", "approach": "Since $a < 0$, $15a$ is negative, so $|15a| = -15a$. Thus $\\frac{|15a|}{a} = \\frac{-15a}{a} = -15$, giving $g(15a) = -15 - 14 = -29$. Similarly, $\\frac{|7a|}{a} = -7$, giving $g(7a) = -7 - 14 = -21$. Their product is $(-29)(-21) = 609$.", "whyWrong": "Left blank (only 20 s spent on screen).", "watchOut": "Test-value hack: Whenever a problem states $a < 0$ and the answer is a single number, pick $a = -1$! Then $g(-15) = \\frac{|-15|}{-1} - 14 = -29$ and $g(-7) = \\frac{|-7|}{-1} - 14 = -21$, giving $(-29)(-21) = 609$ in 15 seconds!"}}, {"ref": "Math Module 2 — Question 3", "difficulty": "Easy", "status": "Wrong (Marked as Guess & Review)", "time": "1 min 41 s", "prompt": "At the time of posting a video, a social media channel had $53$ subscribers. Each day for five days after the video was posted, the number of subscribers doubled from the number the previous day. Which equation gives the total number of subscribers, $n$, to the channel $d$ days after the video was posted?", "type": "mcq", "choices": ["A) $n = (53)^d$", "B) $n = 53(2)^d$", "C) $n = 53(\\frac{1}{2})^d$", "D) $n = (53)^2 + d$"], "studentAns": "A", "correctAns": "B", "explanation": {"concept": "Constructing an exponential growth equation $y = a(b)^x$ from an initial value $a$ and growth factor $b$.", "approach": "In $n = a(b)^d$, $a$ is the starting amount ($53$ subscribers at $d = 0$) and $b$ is the daily multiplier ('doubled' $\\Rightarrow b = 2$). Therefore, $n = 53(2)^d$.", "whyWrong": "Choice A ($n = 53^d$) places the initial value $53$ in the base (growth factor) instead of in front as the coefficient, which would mean multiplying by $53$ every day starting from $1$ subscriber.", "watchOut": "Always plug in $d = 0$ and $d = 1$ to test exponential choices! At $d = 0$, $53(2)^0 = 53(1) = 53$, and at $d = 1$, $53(2)^1 = 106$ (doubled)."}}], "practice": [{"level": 1, "type": "mcq", "prompt": "A bacteria culture starts with $40$ cells and triples in population every hour. Which equation models the number of cells $P$ after $t$ hours?", "choices": ["A) $P = 40(3)^t$", "B) $P = 3(40)^t$", "C) $P = (40)^t$", "D) $P = 40 + 3^t$"], "answer": "A", "steps": "Initial value $a = 40$, growth factor ('triples') $b = 3$, so $P = 40(3)^t$.", "trap": "Swapping the initial amount and growth factor (Choice B)."}, {"level": 1, "type": "numeric", "prompt": "The function $f$ is defined by $f(x) = \\frac{|x|}{k} + 5$, where $k < 0$. What is the value of $f(9k)$?", "answer": "-4", "accepted": ["-4"], "steps": "Since $k < 0$, $9k < 0$, so $|9k| = -9k$. Thus $f(9k) = \\frac{-9k}{k} + 5 = -9 + 5 = -4$.", "trap": "Assuming $\\frac{|9k|}{k} = +9$, which yields $9 + 5 = 14$."}, {"level": 1, "type": "mcq", "prompt": "An investment of $\\$800$ increases by $6\\%$ each year. Which function models the value $V(t)$ of the investment after $t$ years?", "choices": ["A) $V(t) = 800(1.06)^t$", "B) $V(t) = 800(0.06)^t$", "C) $V(t) = 1.06(800)^t$", "D) $V(t) = 800(6)^t$"], "answer": "A", "steps": "An increase of $6\\%$ corresponds to a growth factor of $1 + 0.06 = 1.06$, giving $V(t) = 800(1.06)^t$.", "trap": "Using $0.06$ instead of $1.06$ (Choice B)."}, {"level": 2, "type": "numeric", "prompt": "The function $h$ is defined by $h(x) = \\frac{|x|}{c} - 8$, where $c < 0$. What is the product of $h(12c)$ and $h(4c)$?", "answer": "240", "accepted": ["240"], "steps": "$h(12c) = -12 - 8 = -20$ and $h(4c) = -4 - 8 = -12$. Their product is $(-20)(-12) = 240$.", "trap": "Forgetting that the product of two negative numbers is positive."}, {"level": 2, "type": "mcq", "prompt": "A rare comic book was valued at $\\$120$ in $2020$, and its value doubled every $3$ years. Which equation models its value $V$, in dollars, $t$ years after $2020$?", "choices": ["A) $V = 120(2)^{t/3}$", "B) $V = 120(2)^{3t}$", "C) $V = 120(6)^t$", "D) $V = 2(120)^{t/3}$"], "answer": "A", "steps": "It doubles ($b = 2$) once every $3$ years, so the exponent is $\\frac{t}{3}$: $V = 120(2)^{t/3}$. Check $t = 3$: $V = 120(2)^1 = 240$.", "trap": "Multiplying the exponent by $3$ instead of dividing by $3$ (Choice B)."}, {"level": 2, "type": "numeric", "prompt": "If $p(x) = \\frac{|2x|}{m} + 10$ where $m < 0$, what is the value of $p(6m) - p(-6m)$?", "answer": "0", "accepted": ["0"], "steps": "Since $|2(6m)| = |12m|$ and $|2(-6m)| = |-12m| = |12m|$, both $p(6m)$ and $p(-6m)$ equal $-12 + 10 = -2$. Their difference is $-2 - (-2) = 0$.", "trap": "Thinking $p(-6m)$ has the opposite sign—the absolute value bars make both numerators $+12|m|$!"}, {"level": 2, "type": "mcq", "prompt": "The function $f(t) = 250(0.85)^t$ models the mass, in grams, of a sample remaining after $t$ hours. Which statement best describes the $0.85$ in this function?", "choices": ["A) Each hour, the mass decreases by $15\\%$.", "B) Each hour, the mass decreases by $85\\%$.", "C) Each hour, the mass increases by $85\\%$.", "D) The initial mass of the sample is $85$ grams."], "answer": "A", "steps": "A decay factor of $0.85 = 1 - 0.15$ means $85\\%$ remains each hour, so $15\\%$ is lost each hour.", "trap": "Confusing the remaining percentage ($85\\%$) with the percentage decrease ($15\\%$, Choice B)."}, {"level": 3, "type": "numeric", "prompt": "The function $q$ is defined by $q(x) = \\frac{|x - 3a|}{a} + 6$, where $a < 0$. What is the value of $q(10a) \\cdot q(-2a)$?", "answer": "-1", "accepted": ["-1"], "steps": "Since $a < 0$ (e.g., $a = -1$): $q(10a) = \\frac{|7a|}{a} + 6 = -7 + 6 = -1$. And $q(-2a) = \\frac{|-5a|}{a} + 6 = -5 + 6 = 1$. Their product is $(-1)(1) = -1$.", "trap": "Writing $|-5a| = 5a$ instead of $-5a$: remember when $a < 0$, $-5a$ is already positive, so $|-5a| = -5a$, and $\\frac{-5a}{a} = -5$!"}, {"level": 3, "type": "mcq", "prompt": "An exponential function $f(x) = a(b)^x$ satisfies $f(2) = 36$ and $f(4) = 324$, where $a > 0$ and $b > 0$. What is the value of $f(1)$?", "choices": ["A) $4$", "B) $12$", "C) $18$", "D) $108$"], "answer": "B", "steps": "$\\frac{f(4)}{f(2)} = b^2 = \\frac{324}{36} = 9 \\Rightarrow b = 3$. Working backwards one step from $x = 2$ to $x = 1$: $f(1) = \\frac{36}{3} = 12$.", "trap": "Finding $a = f(0) = 4$ (Choice A) instead of $f(1) = 12$."}, {"level": 3, "type": "numeric", "prompt": "For $k > 0$ and $m < 0$, what is the value of $\\frac{|5k|}{k} + \\frac{|8m|}{m} - \\frac{|-3m|}{m}$?", "answer": "0", "accepted": ["0"], "steps": "$\\frac{|5k|}{k} = 5$. Since $m < 0$, $|8m| = -8m \\Rightarrow \\frac{-8m}{m} = -8$, and $|-3m| = -3m \\Rightarrow \\frac{-3m}{m} = -3$. Total: $5 + (-8) - (-3) = 5 - 8 + 3 = 0$.", "trap": "Evaluating $\\frac{|-3m|}{m}$ as $+3$ instead of $-3$."}], "mixed": [{"type": "mcq", "prompt": "A streaming channel starts with $85$ followers and triples its followers every week. Which equation gives the followers $F$ after $w$ weeks?", "choices": ["A) $F = 85(3)^w$", "B) $F = (85)^w$", "C) $F = 3(85)^w$", "D) $F = 85 + 3w$"], "answer": "A", "steps": "Initial amount $85$, multiplier $3$: $F = 85(3)^w$."}, {"type": "numeric", "prompt": "If $g(x) = \\frac{|x|}{a} - 9$ where $a < 0$, what is the product of $g(11a)$ and $g(3a)$?", "answer": "240", "accepted": ["240"], "steps": "$g(11a) = -11 - 9 = -20$; $g(3a) = -3 - 9 = -12$. Product $= (-20)(-12) = 240$."}, {"type": "mcq", "prompt": "A town's population of $12,000$ grows by $4\\%$ annually. Which function models the population $t$ years later?", "choices": ["A) $P(t) = 12,000(1.04)^t$", "B) $P(t) = 12,000(0.04)^t$", "C) $P(t) = 12,000(1.4)^t$", "D) $P(t) = 1.04(12,000)^t$"], "answer": "A", "steps": "$4\\%$ growth means multiplying by $1 + 0.04 = 1.04$ each year."}, {"type": "numeric", "prompt": "For $b < 0$, evaluate $\\frac{|14b|}{2b} + 10$.", "answer": "3", "accepted": ["3"], "steps": "Since $b < 0$, $|14b| = -14b$. Dividing by $2b$ gives $-7$, and $-7 + 10 = 3$."}, {"type": "mcq", "prompt": "A cell divides into $2$ every $4$ hours. Starting with $15$ cells, how many cells exist after $t$ hours?", "choices": ["A) $15(2)^{t/4}$", "B) $15(2)^{4t}$", "C) $15(8)^t$", "D) $2(15)^{t/4}$"], "answer": "A", "steps": "Doubles once per $4$-hour period $\\Rightarrow 15(2)^{t/4}$."}]}, {"id": "mod-circles", "domain": "Geometry & Trigonometry", "title": "Circles in the Coordinate Plane", "subtitle": "Standard vs. general circle equations, completing the square, and radius/center shifts", "badge": "3 Missed • Critical Focus", "origRefs": ["Module 1 • Q21", "Module 2 • Q12", "Module 2 • Q17"], "originals": [{"ref": "Math Module 1 — Question 21", "difficulty": "Hard", "status": "Not Answered", "time": "2 min 49 s", "prompt": "A circle in the $xy$-plane has its center at $(-5, 2)$ and has a radius of $9$. An equation of this circle is $x^2 + y^2 + ax + by + c = 0$, where $a$, $b$, and $c$ are constants. What is the value of $c$?", "type": "numeric", "choices": null, "studentAns": "Not answered", "correctAns": "-52", "explanation": {"concept": "Converting standard circle form $(x - h)^2 + (y - k)^2 = r^2$ into general form $x^2 + y^2 + ax + by + c = 0$.", "approach": "Write standard form: $(x + 5)^2 + (y - 2)^2 = 9^2 = 81$. Expand: $(x^2 + 10x + 25) + (y^2 - 4y + 4) = 81$. Combine constants and move $81$ to the left: $c = 25 + 4 - 81 = 29 - 81 = -52$.", "whyWrong": "Left blank after 2 min 49 s.", "watchOut": "Direct formula for $c$: $c = h^2 + k^2 - r^2 = (-5)^2 + (2)^2 - 9^2 = 25 + 4 - 81 = -52$! You don't even have to expand the middle $x$ and $y$ terms when asked only for $c$."}}, {"ref": "Math Module 2 — Question 12", "difficulty": "Hard", "status": "Not Answered", "time": "11 s", "prompt": "In the $xy$-plane, circle $F$ is defined by the equation $(x + 8)^2 + (y + 8)^2 = 25$. Circle $G$ has the same center as circle $F$, and the radius of circle $G$ is $2$ units greater than the radius of circle $F$. Circle $G$ is defined by the equation $(x + 8)^2 + (y + 8)^2 = p$, where $p$ is a constant. What is the value of $p$?", "type": "numeric", "choices": null, "studentAns": "Not answered", "correctAns": "49", "explanation": {"concept": "Interpreting $r^2$ on the right-hand side of a circle's standard equation.", "approach": "For circle $F$, $r_F^2 = 25 \\Rightarrow r_F = 5$. Circle $G$ has radius $r_G = 5 + 2 = 7$. In standard form, the right-hand side is $r_G^2$, so $p = 7^2 = 49$.", "whyWrong": "Left blank (only 11 s spent on screen).", "watchOut": "Never just add $2$ to $25$ ($27$)! Remember the number on the right-hand side is $r^2$, so take the square root first ($\\sqrt{25} = 5$), add $2$ ($7$), and square again ($49$)."}}, {"ref": "Math Module 2 — Question 17", "difficulty": "Hard", "status": "Not Answered", "time": "3 min 4 s", "prompt": "In the $xy$-plane, the graph of $2x^2 - 6x + 2y^2 + 2y = 45$ is a circle. What is the radius of the circle?", "type": "mcq", "choices": ["A) $5$", "B) $6.5$", "C) $\\sqrt{40}$", "D) $\\sqrt{50}$"], "studentAns": "Not answered", "correctAns": "A", "explanation": {"concept": "Completing the square on both $x$ and $y$ after dividing by a common leading coefficient.", "approach": "1) Divide every term by $2$: $x^2 - 3x + y^2 + y = 22.5$.<br>2) Complete the square for $x$: half of $-3$ is $-1.5$, add $(-1.5)^2 = 2.25$.<br>3) Complete the square for $y$: half of $1$ is $0.5$, add $(0.5)^2 = 0.25$.<br>4) Right side: $r^2 = 22.5 + 2.25 + 0.25 = 25 \\Rightarrow r = 5$.", "whyWrong": "Left blank after 3 min 4 s.", "watchOut": "Always divide by the coefficient of $x^2$ and $y^2$ FIRST before halving the linear coefficients!"}}], "practice": [{"level": 1, "type": "numeric", "prompt": "Circle $A$ is defined by $(x - 3)^2 + (y + 4)^2 = 36$. Circle $B$ has the same center as circle $A$, and its radius is $3$ units greater than the radius of circle $A$. If circle $B$ has equation $(x - 3)^2 + (y + 4)^2 = k$, what is the value of $k$?", "answer": "81", "accepted": ["81"], "steps": "Radius of $A$ is $\\sqrt{36} = 6$. Radius of $B$ is $6 + 3 = 9$. So $k = 9^2 = 81$.", "trap": "Adding $3$ directly to $36$ to get $39$."}, {"level": 1, "type": "numeric", "prompt": "A circle has center $(4, -1)$ and radius $5$. When written in the form $x^2 + y^2 + ax + by + c = 0$, what is the value of $c$?", "answer": "-8", "accepted": ["-8"], "steps": "$c = h^2 + k^2 - r^2 = 4^2 + (-1)^2 - 5^2 = 16 + 1 - 25 = -8$.", "trap": "Forgetting to subtract $r^2$ (getting $+17$) or adding $r^2$ (getting $+42$)."}, {"level": 1, "type": "mcq", "prompt": "What is the radius of the circle given by $x^2 + 8x + y^2 - 6y = 11$?", "choices": ["A) $6$", "B) $\\sqrt{11}$", "C) $36$", "D) $\\sqrt{25}$"], "answer": "A", "steps": "Add $(\\frac{8}{2})^2 = 16$ and $(\\frac{-6}{2})^2 = 9$ to both sides: $r^2 = 11 + 16 + 9 = 36 \\Rightarrow r = 6$.", "trap": "Forgetting to take the square root of $r^2 = 36$ (Choice C)."}, {"level": 2, "type": "numeric", "prompt": "In the $xy$-plane, the graph of $3x^2 + 12x + 3y^2 - 18y = 36$ is a circle. What is the radius of this circle?", "answer": "5", "accepted": ["5"], "steps": "Divide by $3$: $x^2 + 4x + y^2 - 6y = 12$. Complete the square: $r^2 = 12 + 2^2 + (-3)^2 = 12 + 4 + 9 = 25 \\Rightarrow r = 5$.", "trap": "Completing the square without dividing $36$ by $3$ first."}, {"level": 2, "type": "numeric", "prompt": "A circle in the $xy$-plane has equation $x^2 + y^2 - 14x + 10y + c = 0$ and has a radius of $8$. What is the value of $c$?", "answer": "10", "accepted": ["10"], "steps": "Half of $-14$ is $-7$ ($h = 7$); half of $10$ is $5$ ($k = -5$). Since $h^2 + k^2 - c = r^2$, we have $49 + 25 - c = 64 \\Rightarrow 74 - c = 64 \\Rightarrow c = 10$.", "trap": "Using $r = 8$ instead of $r^2 = 64$, which yields $c = 66$."}, {"level": 2, "type": "mcq", "prompt": "Circle $P$ has equation $(x - 2)^2 + (y + 9)^2 = 64$. Circle $Q$ has the same center, and the area of circle $Q$ is $\\frac{1}{4}$ the area of circle $P$. Which equation represents circle $Q$?", "choices": ["A) $(x - 2)^2 + (y + 9)^2 = 16$", "B) $(x - 2)^2 + (y + 9)^2 = 32$", "C) $(x - 2)^2 + (y + 9)^2 = 4$", "D) $(x + 2)^2 + (y - 9)^2 = 16$"], "answer": "A", "steps": "Area is proportional to $r^2$ ($A = \\pi r^2$). Since area is $\\frac{1}{4}$, $r_Q^2 = \\frac{1}{4} r_P^2 = \\frac{64}{4} = 16$.", "trap": "Dividing $64$ by $2$ (Choice B) or taking $\\sqrt{16} = 4$ and putting $4$ on the right side (Choice C)."}, {"level": 2, "type": "numeric", "prompt": "What is the radius of the circle $2x^2 + 10x + 2y^2 - 2y = 59$?", "answer": "6", "accepted": ["6"], "steps": "Divide by $2$: $x^2 + 5x + y^2 - y = 29.5$. Add $(2.5)^2 = 6.25$ and $(-0.5)^2 = 0.25$: $r^2 = 29.5 + 6.25 + 0.25 = 36 \\Rightarrow r = 6$.", "trap": "Arithmetic error when adding $6.25 + 0.25 = 6.5$ to $29.5$."}, {"level": 3, "type": "numeric", "prompt": "The equation $4x^2 - 24x + 4y^2 + 16y + k = 0$ defines a circle in the $xy$-plane with a radius of $4$. What is the value of $k$?", "answer": "-12", "accepted": ["-12"], "steps": "Divide by $4$: $x^2 - 6x + y^2 + 4y = -\\frac{k}{4}$. Complete the square: $(-\\frac{k}{4}) + 9 + 4 = r^2 = 16 \\Rightarrow -\\frac{k}{4} + 13 = 16 \\Rightarrow -\\frac{k}{4} = 3 \\Rightarrow k = -12$.", "trap": "Forgetting to divide $k$ by $4$ when dividing the whole equation by $4$."}, {"level": 3, "type": "mcq", "prompt": "A circle has endpoints of a diameter at $(-3, 8)$ and $(5, -2)$. When its equation is written as $x^2 + y^2 + ax + by + c = 0$, what is the value of $c$?", "choices": ["A) $-31$", "B) $-16$", "C) $16$", "D) $31$"], "answer": "A", "steps": "Center is the midpoint: $(\\frac{-3+5}{2}, \\frac{8-2}{2}) = (1, 3)$. Radius squared is distance squared from $(1, 3)$ to $(5, -2)$: $r^2 = (5 - 1)^2 + (-2 - 3)^2 = 16 + 25 = 41$. Then $c = h^2 + k^2 - r^2 = 1^2 + 3^2 - 41 = 10 - 41 = -31$.", "trap": "Using the diameter squared ($164$) instead of the radius squared ($41$)."}, {"level": 3, "type": "numeric", "prompt": "In the $xy$-plane, a circle with center $(-6, 4)$ is tangent to the $y$-axis. When written as $x^2 + y^2 + ax + by + c = 0$, what is the value of $a + b + c$?", "answer": "20", "accepted": ["20"], "steps": "Tangent to the $y$-axis means radius equals $|h| = |-6| = 6$. Equation: $(x + 6)^2 + (y - 4)^2 = 36 \\Rightarrow x^2 + 12x + 36 + y^2 - 8y + 16 - 36 = 0 \\Rightarrow x^2 + y^2 + 12x - 8y + 16 = 0$. Here $a = 12, b = -8, c = 16$, so $a + b + c = 12 - 8 + 16 = 20$.", "trap": "Using $r = 4$ (distance to $x$-axis) instead of $r = 6$ (distance to $y$-axis)."}], "mixed": [{"type": "numeric", "prompt": "Circle $M$ has equation $(x - 7)^2 + (y + 1)^2 = 16$. Circle $N$ has the same center and a radius $3$ units larger. In $(x - 7)^2 + (y + 1)^2 = p$, what is $p$?", "answer": "49", "accepted": ["49"], "steps": "$r_M = 4 \\Rightarrow r_N = 7 \\Rightarrow p = 7^2 = 49$."}, {"type": "numeric", "prompt": "A circle with center $(3, -6)$ and radius $7$ is written as $x^2 + y^2 + ax + by + c = 0$. What is $c$?", "answer": "-4", "accepted": ["-4"], "steps": "$c = 3^2 + (-6)^2 - 7^2 = 9 + 36 - 49 = -4$."}, {"type": "mcq", "prompt": "What is the radius of the circle $3x^2 - 6x + 3y^2 + 12y = 33$?", "choices": ["A) $4$", "B) $5$", "C) $16$", "D) $\\sqrt{38}$"], "answer": "A", "steps": "Divide by $3$: $x^2 - 2x + y^2 + 4y = 11 \\Rightarrow r^2 = 11 + 1 + 4 = 16 \\Rightarrow r = 4$."}, {"type": "numeric", "prompt": "Find the radius of the circle $2x^2 + 2y^2 - 10x + 6y = 1$.", "answer": "3", "accepted": ["3"], "steps": "Divide by $2$: $x^2 - 5x + y^2 + 3y = 0.5 \\Rightarrow r^2 = 0.5 + 6.25 + 2.25 = 9 \\Rightarrow r = 3$."}, {"type": "mcq", "prompt": "Which point is the center of the circle $x^2 + y^2 + 10x - 14y + 10 = 0$?", "choices": ["A) $(-5, 7)$", "B) $(5, -7)$", "C) $(-10, 14)$", "D) $(10, -14)$"], "answer": "A", "steps": "Half of $+10$ is $+5 \\Rightarrow h = -5$; half of $-14$ is $-7 \\Rightarrow k = 7$."}]}, {"id": "mod-area-vol", "domain": "Geometry & Trigonometry", "title": "Circle Geometry: Circumference, Diameter & Symmetry", "subtitle": "Circumference formulas ($C = \\pi d = 2\\pi r$) and locating a circle's center from boundary points", "badge": "2 Missed • High Priority", "origRefs": ["Module 1 • Q16", "Module 2 • Q9"], "originals": [{"ref": "Math Module 1 — Question 16", "difficulty": "Medium", "status": "Not Answered", "time": "1 min 34 s", "prompt": "In the $xy$-plane, the three points $(4, 8)$, $(7, 5)$, and $(7, 11)$ lie on a circle. The circumference of this circle is $k\\pi$, where $k$ is a constant. What is the value of $k$?", "type": "mcq", "choices": ["A) $3$", "B) $6$", "C) $7$", "D) $9$"], "studentAns": "Not answered", "correctAns": "B", "explanation": {"concept": "Using geometric symmetry of chords to find a circle's center and radius, then computing $C = 2\\pi r$.", "approach": "The points $(7, 5)$ and $(7, 11)$ lie on a vertical chord of length $6$, so the perpendicular bisector is the horizontal line $y = 8$. Since $(4, 8)$ also has $y = 8$, the center is $(7, 8)$, which is $3$ units from all three points. Thus $r = 3$, and $C = 2\\pi(3) = 6\\pi \\Rightarrow k = 6$.", "whyWrong": "Left blank after 1 min 34 s.", "watchOut": "Choice A ($3$) is the radius $r$, while $k$ in $C = k\\pi = 2\\pi r$ is the diameter $2r = 6$."}}, {"ref": "Math Module 2 — Question 9", "difficulty": "Medium", "status": "Not Answered", "time": "24 s", "prompt": "A circle has a circumference of $31\\pi$ centimeters. What is the diameter, in centimeters, of the circle?", "type": "numeric", "choices": null, "studentAns": "Not answered", "correctAns": "31", "explanation": {"concept": "Direct relationship between circumference and diameter: $C = \\pi d$.", "approach": "Since $C = \\pi d$ and $C = 31\\pi$, dividing both sides by $\\pi$ immediately gives $d = 31$.", "whyWrong": "Left blank after 24 s (possibly overthinking or hesitating because it looked too direct).", "watchOut": "Remember both forms: $C = 2\\pi r$ AND $C = \\pi d$. When given $C = k\\pi$, the diameter is literally $k$ (and the radius is $k/2$)."}}], "practice": [{"level": 1, "type": "numeric", "prompt": "A circle has a circumference of $48\\pi$ inches. What is the diameter, in inches, of the circle?", "answer": "48", "accepted": ["48"], "steps": "$C = \\pi d = 48\\pi \\Rightarrow d = 48$.", "trap": "Dividing by $2$ to get $24$ (which is the radius, not the diameter)."}, {"level": 1, "type": "numeric", "prompt": "A circle has a circumference of $26\\pi$ meters. What is the radius, in meters, of the circle?", "answer": "13", "accepted": ["13"], "steps": "$C = 2\\pi r = 26\\pi \\Rightarrow r = 13$.", "trap": "Entering $26$ (the diameter) instead of $13$ (the radius)."}, {"level": 1, "type": "mcq", "prompt": "In the $xy$-plane, the points $(2, 4)$, $(2, 12)$, and $(6, 8)$ lie on a circle. What is the circumference of this circle?", "choices": ["A) $4\\pi$", "B) $8\\pi$", "C) $16\\pi$", "D) $64\\pi$"], "answer": "B", "steps": "Midpoint of $(2, 4)$ and $(2, 12)$ is $(2, 8)$, which is $4$ units from $(6, 8)$, $(2, 4)$, and $(2, 12)$. Thus $r = 4$ and $C = 2\\pi(4) = 8\\pi$.", "trap": "Computing area ($16\\pi$, Choice C) instead of circumference ($8\\pi$)."}, {"level": 2, "type": "numeric", "prompt": "In the $xy$-plane, a circle passes through $(-1, 3)$, $(9, 3)$, and $(4, 8)$. If the area of the circle is $m\\pi$, what is the value of $m$?", "answer": "25", "accepted": ["25"], "steps": "Midpoint of $(-1, 3)$ and $(9, 3)$ is $(4, 3)$. Distance from $(4, 3)$ to $(4, 8)$ is $5$, so $r = 5$ and Area $= \\pi(5^2) = 25\\pi \\Rightarrow m = 25$.", "trap": "Finding circumference ($10\\pi$) instead of area ($25\\pi$)."}, {"level": 2, "type": "mcq", "prompt": "Circle $X$ has a circumference of $18\\pi$ cm. Circle $Y$ has a radius that is $3$ times the diameter of circle $X$. What is the circumference of circle $Y$?", "choices": ["A) $54\\pi\\text{ cm}$", "B) $108\\pi\\text{ cm}$", "C) $27\\pi\\text{ cm}$", "D) $216\\pi\\text{ cm}$"], "answer": "B", "steps": "Circle $X$ has diameter $18$. Circle $Y$ has radius $r_Y = 3(18) = 54$, so diameter $d_Y = 108$, giving $C_Y = 108\\pi$.", "trap": "Forgetting that $54$ is the radius of circle $Y$, not its diameter (Choice A)."}, {"level": 2, "type": "numeric", "prompt": "A semicircle (half of a circle, including its straight diameter edge) has a total perimeter of $10\\pi + 20$ centimeters. What is the diameter, in centimeters, of the circle?", "answer": "20", "accepted": ["20"], "steps": "Perimeter of a semicircle $= \\frac{1}{2}(\\pi d) + d$. Matching $\\frac{1}{2}\\pi d = 10\\pi$ gives $d = 20$ (and the straight edge is $d = 20$, which checks out!).", "trap": "Entering $10$ (the radius) instead of $20$ (the diameter)."}, {"level": 2, "type": "mcq", "prompt": "In the $xy$-plane, the points $(1, 2)$, $(7, 2)$, and $(7, 10)$ all lie on a circle. What is the diameter of this circle?", "choices": ["A) $6$", "B) $8$", "C) $10$", "D) $14$"], "answer": "C", "steps": "Notice $(1, 2) \\to (7, 2)$ is horizontal (length $6$) and $(7, 2) \\to (7, 10)$ is vertical (length $8$), forming a right angle at $(7, 2)$! By Thales' theorem, the hypotenuse from $(1, 2)$ to $(7, 10)$ is a diameter: $d = \\sqrt{6^2 + 8^2} = 10$.", "trap": "Adding $6 + 8 = 14$ (Choice D) instead of using the Pythagorean theorem."}, {"level": 3, "type": "numeric", "prompt": "In the $xy$-plane, a circle passes through $(0, 0)$, $(12, 0)$, and $(6, 18)$. What is the radius of this circle?", "answer": "10", "accepted": ["10"], "steps": "By symmetry across $x = 6$, the center is $(6, k)$. Distance squared to $(0, 0)$ equals distance squared to $(6, 18)$: $6^2 + k^2 = (18 - k)^2 \\Rightarrow 36 + k^2 = 324 - 36k + k^2 \\Rightarrow 36k = 288 \\Rightarrow k = 8$. Radius $r = 18 - 8 = 10$ (also $\\sqrt{6^2 + 8^2} = 10$).", "trap": "Assuming the center is $(6, 9)$ without checking that $(6, 9)$ is distance $9$ from $(6, 18)$ but $\\sqrt{117}$ from $(0, 0)$."}, {"level": 3, "type": "mcq", "prompt": "The ratio of the circumference of circle $A$ to the circumference of circle $B$ is $3 : 5$. If the area of circle $A$ is $36\\pi$, what is the diameter of circle $B$?", "choices": ["A) $10$", "B) $12$", "C) $20$", "D) $100$"], "answer": "C", "steps": "Area of $A$ is $36\\pi \\Rightarrow r_A = 6 \\Rightarrow d_A = 12$. Circumferences scale linearly with diameters: $\\frac{12}{d_B} = \\frac{3}{5} \\Rightarrow d_B = 20$.", "trap": "Finding $r_B = 10$ (Choice A) instead of $d_B = 20$."}, {"level": 3, "type": "numeric", "prompt": "A bicycle wheel has a diameter of $28$ inches. If the wheel makes $150$ complete revolutions, the bicycle travels $k\\pi$ feet. What is the value of $k$?", "answer": "350", "accepted": ["350"], "steps": "Circumference $= 28\\pi$ inches $= \\frac{28\\pi}{12}$ feet. In $150$ revolutions: $150 \\times \\frac{28\\pi}{12} = 25 \\times 14\\pi = 350\\pi$ feet, so $k = 350$.", "trap": "Forgetting to convert inches to feet (dividing by $12$), which gives $4,200$."}], "mixed": [{"type": "numeric", "prompt": "A circle has a circumference of $64\\pi$ meters. What is its diameter, in meters?", "answer": "64", "accepted": ["64"], "steps": "$C = \\pi d = 64\\pi \\Rightarrow d = 64$."}, {"type": "mcq", "prompt": "The points $(3, 1)$, $(3, 9)$, and $(7, 5)$ lie on a circle. What is the circumference of the circle?", "choices": ["A) $4\\pi$", "B) $8\\pi$", "C) $16\\pi$", "D) $32\\pi$"], "answer": "B", "steps": "Center is $(3, 5)$ with radius $4$, so $C = 2\\pi(4) = 8\\pi$."}, {"type": "numeric", "prompt": "A circle has an area of $81\\pi$ square units and a circumference of $k\\pi$ units. What is $k$?", "answer": "18", "accepted": ["18"], "steps": "$r^2 = 81 \\Rightarrow r = 9 \\Rightarrow C = 2\\pi(9) = 18\\pi \\Rightarrow k = 18$."}, {"type": "mcq", "prompt": "In the $xy$-plane, a circle passes through $(0, 0)$, $(8, 0)$, and $(4, 8)$. What is the radius of the circle?", "choices": ["A) $4$", "B) $5$", "C) $6$", "D) $8$"], "answer": "B", "steps": "Center $(4, k)$: $4^2 + k^2 = (8 - k)^2 \\Rightarrow 16 = 64 - 16k \\Rightarrow k = 3$. Radius $r = 8 - 3 = 5$."}, {"type": "numeric", "prompt": "If the diameter of a circle increases by $6$ units, its circumference increases by $m\\pi$ units. What is $m$?", "answer": "6", "accepted": ["6"], "steps": "$C_{\\text{new}} = \\pi(d + 6) = \\pi d + 6\\pi$, so $m = 6$."}]}, {"id": "mod-data-stats", "domain": "Problem-Solving & Data Analysis", "title": "Rates, Scatterplot Slopes & Sampling Bias", "subtitle": "Algebraic rate scaling, interpreting scatterplot slope with scaled axes, and random sampling", "badge": "3 Missed • High Priority", "origRefs": ["Module 1 • Q1", "Module 1 • Q19", "Module 2 • Q21"], "originals": [{"ref": "Math Module 1 — Question 1", "difficulty": "Easy", "status": "Wrong", "time": "55 s", "prompt": "If $t = 4u$, which of the following is equivalent to $2t$?", "type": "mcq", "choices": ["A) $8u$", "B) $2u$", "C) $u$", "D) $\\frac{1}{2}u$"], "studentAns": "D", "correctAns": "A", "explanation": {"concept": "Proportional scaling of algebraic expressions (multiplying both sides of an equation by a constant).", "approach": "Start with $t = 4u$. To find $2t$, multiply both sides by $2$: $2t = 2(4u) = 8u$.", "whyWrong": "Choice D ($\\frac{1}{2}u$) comes from solving for $u = \\frac{1}{4}t$ and multiplying by $2$ ($2u = \\frac{1}{2}t$), reversing $t$ and $u$.", "watchOut": "Warm-up trap on Question 1! Test with $u = 1$: then $t = 4$, so $2t = 8$. Only Choice A ($8(1) = 8$) matches."}}, {"ref": "Math Module 1 — Question 19", "difficulty": "Hard", "status": "Wrong", "time": "53 s", "prompt": "Near the end of a US cable news show, the host invited viewers to respond to a poll on the show's website that asked, 'Do you support the new federal policy discussed during the show?' At the end of the show, the host reported that $28\\%$ responded 'Yes,' and $70\\%$ responded 'No.' Which of the following best explains why the results are unlikely to represent the sentiments of the population of the United States?", "type": "mcq", "choices": ["A) The percentages do not add up to $100\\%$, so any possible conclusions from the poll are invalid.", "B) Those who responded to the poll were not a random sample of the population of the United States.", "C) There were not $50\\%$ 'Yes' responses and $50\\%$ 'No' responses.", "D) The show did not allow viewers enough time to respond to the poll."], "studentAns": "A", "correctAns": "B", "explanation": {"concept": "Evaluating statistical claims: generalizability requires a random sample of the target population.", "approach": "Voluntary-response online polls from a specific TV audience suffer from self-selection and coverage bias. Because respondents were not randomly selected from all US residents, results cannot be generalized to the entire US population.", "whyWrong": "Choice A points out that $28\\% + 70\\% = 98\\%$ (likely due to rounding or 'undecided' responses), which does not invalidate a poll or explain why it fails to represent the US population.", "watchOut": "On SAT statistical-claim questions, whenever a conclusion is generalized to a larger population, check immediately whether the sample was randomly selected from that exact population."}}, {"ref": "Math Module 2 — Question 21", "difficulty": "Hard", "status": "Wrong", "time": "2 min 4 s", "prompt": "A scatterplot shows the federal-mandated minimum wage every $10$ years between $1940$ and $2010$. A line of best fit is shown, and its equation is $y = 0.096x - 0.488$, where $x$ is 'Years since $1940$' and $y$ is 'Minimum wage (dollars per hour).' What does the line of best fit predict about the increase in the minimum wage over the $70$-year period?", "type": "mcq", "choices": ["A) Each year between $1940$ and $2010$, the average increase in minimum wage was $0.096$ dollars.", "B) Each year between $1940$ and $2010$, the average increase in minimum wage was $0.49$ dollars.", "C) Every $10$ years between $1940$ and $2010$, the average increase in minimum wage was $0.096$ dollars.", "D) Every $10$ years between $1940$ and $2010$, the average increase in minimum wage was $0.488$ dollars."], "studentAns": "C", "correctAns": "A", "explanation": {"concept": "Interpreting the slope $m$ of a line of best fit as the change in $y$ per $1$-unit increase in $x$.", "approach": "Check the $x$-axis label: $x$ is measured in single 'Years since $1940$' (NOT decades!). Therefore, a $1$-unit increase in $x$ is $1$ year, and the slope $m = 0.096$ means an average increase of $\\$0.096$ per year.", "whyWrong": "Choice C was misled by the grid spacing on the $x$-axis ($0, 10, 20, \\dots$), treating $1$ unit of $x$ as $10$ years instead of $1$ year.", "watchOut": "Always read the axis unit label ('Years since 1940' = $1$ year per unit of $x$), NOT the tick-mark interval ($10, 20, 30$)."}}], "practice": [{"level": 1, "type": "mcq", "prompt": "If $m = 6n$, which of the following is equivalent to $3m$?", "choices": ["A) $18n$", "B) $9n$", "C) $2n$", "D) $\\frac{1}{2}n$"], "answer": "A", "steps": "Multiply both sides of $m = 6n$ by $3$: $3m = 3(6n) = 18n$.", "trap": "Adding $3 + 6 = 9$ (Choice B) or dividing $6 \\div 3 = 2$ (Choice C)."}, {"level": 1, "type": "mcq", "prompt": "A scatterplot has $x$ labeled 'Years since $2000$' (with grid lines every $5$ years: $0, 5, 10, 15$) and $y$ labeled 'Average rent (dollars).' A line of best fit has equation $y = 42x + 650$. What is the best interpretation of $42$ in this context?", "choices": ["A) Each year after $2000$, the predicted average rent increases by $\\$42$.", "B) Every $5$ years after $2000$, the predicted average rent increases by $\\$42$.", "C) In the year $2000$, the predicted average rent was $\\$42$.", "D) Every $42$ years, the predicted average rent increases by $\\$650$."], "answer": "A", "steps": "Because $x$ is measured in single 'Years since $2000$,' the slope $42$ represents the predicted dollar increase per $1$ year.", "trap": "Being tricked by the $5$-year grid spacing into choosing B."}, {"level": 1, "type": "mcq", "prompt": "A fitness magazine asked readers to mail in a survey about daily exercise habits. Of the $1,400$ readers who responded, $82\\%$ reported exercising at least $5$ days a week. Why can this result NOT be generalized to all adults in the country?", "choices": ["A) The respondents were not randomly selected from all adults in the country.", "B) A sample size of $1,400$ is always too small to make any statistical inference.", "C) The survey did not ask what type of exercise the respondents performed.", "D) The percentage who exercised fewer than $5$ days was not reported."], "answer": "A", "steps": "Readers of a fitness magazine who voluntarily mail in a survey are a self-selected, biased sample—not a random sample of all adults.", "trap": "Thinking $1,400$ is too small (Choice B)—a random sample of $1,400$ is plenty large, but bias destroys generalizability."}, {"level": 2, "type": "mcq", "prompt": "If $3p = 5q$, which expression is equivalent to $12p$?", "choices": ["A) $20q$", "B) $15q$", "C) $60q$", "D) $\\frac{36}{5}q$"], "answer": "A", "steps": "Notice $12p = 4(3p)$. Substitute $3p = 5q$: $4(5q) = 20q$.", "trap": "Multiplying $5q$ by $12$ instead of $4$ (Choice C)."}, {"level": 2, "type": "mcq", "prompt": "A line of best fit for a scatterplot is $y = 2.4x + 18$, where $x$ is the number of decades since $1950$ and $y$ is the life expectancy, in years. According to the model, what is the predicted average increase in life expectancy per single year?", "choices": ["A) $0.24$ years", "B) $2.4$ years", "C) $24$ years", "D) $1.8$ years"], "answer": "A", "steps": "Here $x$ IS measured in decades ($10$-year units)! So $1$ decade ($\\Delta x = 1$) gives $+2.4$ years, which means $1$ single year gives $\\frac{2.4}{10} = 0.24$ years.", "trap": "Always check the axis label! When $x$ is in decades, slope is per decade; when $x$ is in years, slope is per year."}, {"level": 2, "type": "mcq", "prompt": "Researchers randomly selected $500$ high school students from a single school district and randomly assigned half to use a digital planner and half to use a paper planner. Those using the digital planner completed significantly more assignments on time. Which conclusion is best supported?", "choices": ["A) Using a digital planner caused higher on-time assignment completion for students in this district.", "B) Using a digital planner will cause higher completion rates for all students nationwide.", "C) Paper planners cause students to forget their assignments.", "D) No conclusion can be drawn because students were not selected from the entire country."], "answer": "A", "steps": "Random assignment supports cause-and-effect, and random selection from the district allows generalizing to students in that specific district (not nationwide).", "trap": "Over-generalizing beyond the sampled population (Choice B)."}, {"level": 2, "type": "numeric", "prompt": "If $\\frac{a}{b} = \\frac{3}{7}$, what is the value of $\\frac{4a}{3b}$? Express your answer as a fraction.", "answer": "4/7", "accepted": ["4/7", "0.57", "0.571"], "steps": "$\\frac{4a}{3b} = \\frac{4}{3} \\cdot \\frac{a}{b} = \\frac{4}{3} \\cdot \\frac{3}{7} = \\frac{4}{7}$.", "trap": "Multiplying both numerator and denominator by $4$ instead of multiplying by $\\frac{4}{3}$."}, {"level": 3, "type": "mcq", "prompt": "A scatterplot plots $y$ (battery life, in hours) against $x$ (screen brightness, in percent, labeled $0, 20, 40, 60, 80, 100$). The line of best fit is $y = -0.085x + 14.2$. Which statement best describes the slope of this line?", "choices": ["A) For each $1\\%$ increase in screen brightness, predicted battery life decreases by $0.085$ hours.", "B) For each $20\\%$ increase in screen brightness, predicted battery life decreases by $0.085$ hours.", "C) For each $1\\%$ increase in screen brightness, predicted battery life decreases by $1.7$ hours.", "D) For each $0.085\\%$ increase in screen brightness, predicted battery life decreases by $1$ hour."], "answer": "A", "steps": "Because $x$ is measured in single percentage points ($1\\%$ per unit of $x$), a $1$-unit increase in $x$ corresponds to a $0.085$-hour decrease in $y$. (A $20\\%$ increase would decrease battery life by $20 \\times 0.085 = 1.7$ hours.)", "trap": "Choice B confuses the $20\\%$ axis tick spacing with $1$ unit of $x$."}, {"level": 3, "type": "mcq", "prompt": "To estimate the proportion of city residents who favor building a new bike lane, a city council member surveys $300$ randomly selected registered voters who live within $0.5$ miles of the proposed bike lane. Why is this sampling method flawed for estimating the opinion of all city residents?", "choices": ["A) Residents living near the proposed lane may have different views than residents living elsewhere in the city.", "B) Surveying $300$ people is insufficient when a city has more than $10,000$ residents.", "C) Only people who already own bicycles should be included in the sample.", "D) The survey should have been posted on social media instead of using random selection."], "answer": "A", "steps": "Even though the $300$ voters were randomly selected, they were chosen only from a geographic sub-group (within $0.5$ miles), introducing sampling frame / undercoverage bias for the city as a whole.", "trap": "Assuming that any 'random selection' automatically represents the entire city regardless of who was eligible to be selected."}, {"level": 3, "type": "numeric", "prompt": "If $5x = 2y$ and $3y = 10z$, where $x, y, z > 0$, what is the value of $\\frac{4x}{z}$?", "answer": "16/3", "accepted": ["16/3", "5.33", "5.34"], "steps": "$x = \\frac{2}{5}y$ and $z = \\frac{3}{10}y$. Then $\\frac{4x}{z} = \\frac{4(2/5)y}{(3/10)y} = \\frac{8/5}{3/10} = \\frac{8}{5} \\cdot \\frac{10}{3} = \\frac{16}{3}$.", "trap": "Inverting the second ratio ($z = \\frac{10}{3}y$) during substitution."}], "mixed": [{"type": "mcq", "prompt": "If $w = 7z$, which expression is equivalent to $4w$?", "choices": ["A) $28z$", "B) $11z$", "C) $\\frac{4}{7}z$", "D) $\\frac{7}{4}z$"], "answer": "A", "steps": "$4w = 4(7z) = 28z$."}, {"type": "mcq", "prompt": "A line of best fit is $y = 1.35x + 12$, where $x$ is 'Years since $1990$' (grid lines every $10$ years) and $y$ is 'Tree height (feet).' What does $1.35$ represent?", "choices": ["A) The predicted annual growth rate of $1.35$ feet per year.", "B) The predicted growth of $1.35$ feet every $10$ years.", "C) The initial height of $1.35$ feet in $1990$.", "D) The height after $10$ years."], "answer": "A", "steps": "$x$ is in single years, so slope $1.35$ is feet per $1$ year."}, {"type": "mcq", "prompt": "A university emails an optional satisfaction survey to all $20,000$ alumni and receives $850$ replies. Why might the results NOT represent all $20,000$ alumni?", "choices": ["A) Nonresponse/self-selection bias means respondents were not a random sample of all alumni.", "B) $850$ is less than $5\\%$ of $20,000$, which makes statistics impossible.", "C) Email surveys cannot produce numerical percentages.", "D) The university should have only surveyed recent graduates."], "answer": "A", "steps": "Voluntary respondents often have stronger opinions than non-respondents, creating self-selection bias."}, {"type": "numeric", "prompt": "If $2a = 9b$, what is the value of $\\frac{6a}{b}$?", "answer": "27", "accepted": ["27"], "steps": "$6a = 3(2a) = 3(9b) = 27b \\Rightarrow \\frac{6a}{b} = 27$."}, {"type": "mcq", "prompt": "A line of best fit is $y = 3.2x + 40$, where $x$ is measured in $5$-year intervals since $2000$. By how much does $y$ increase per single year?", "choices": ["A) $0.64$", "B) $3.2$", "C) $16$", "D) $8$"], "answer": "A", "steps": "Since $1$ unit of $x$ equals $5$ years, $1$ year equals $\\frac{1}{5}$ of $3.2$, which is $0.64$."}]}];
+
+    const STORAGE_KEY = "dasha_sat_math_studio_v1";
+
+    function defaultState() {
+      return {
+        attempts: {},      // qKey -> { attempts: number, correct: boolean, lastAnswer: string }
+        origRetakes: {},   // origKey -> { solved: boolean, lastAnswer: string }
+        lastModuleId: MODULES[0].id
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          attempts: parsed.attempts || {},
+          origRetakes: parsed.origRetakes || {},
+          lastModuleId: parsed.lastModuleId || MODULES[0].id
+        };
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function resetAllProgress() {
+      if (!confirm("Reset all saved practice progress and retake checkmarks?")) return;
+      state = defaultState();
+      saveState();
+      renderAll();
+    }
+
+    // Clean math formatting helper: renders $...$ cleanly with HTML superscripts/fractions/symbols
+    function renderTex(tex) {
+      let s = tex;
+
+      // Replace \text{...} first so \frac{\text{...}}{\text{...}} works cleanly
+      s = s.replace(/\\text\{([^{}]*)\}/g, '$1');
+
+      // Replace nested \frac{...}{...} iteratively from innermost out
+      let prev;
+      do {
+        prev = s;
+        s = s.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, (_, num, den) => {
+          return `<span style="display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:0.86em;line-height:1.12;margin:0 2px;"><span style="border-bottom:1.5px solid currentColor;padding:0 3px;">${num}</span><span style="padding:0 3px;">${den}</span></span>`;
+        });
+      } while (s !== prev);
+
+      // Replace \sqrt{...}
+      do {
+        prev = s;
+        s = s.replace(/\\sqrt\{([^{}]*)\}/g, '√($1)');
+      } while (s !== prev);
+
+      // Replace superscripts ^{...} and ^x
+      s = s.replace(/\^\{([^{}]*)\}/g, '<sup>$1</sup>');
+      s = s.replace(/\^([0-9a-zA-Z])/g, '<sup>$1</sup>');
+
+      // Replace subscripts _{...} and _x
+      s = s.replace(/_\{([^{}]*)\}/g, '<sub>$1</sub>');
+      s = s.replace(/_([0-9a-zA-Z])/g, '<sub>$1</sub>');
+
+      // Replace LaTeX commands and symbols
+      s = s
+        .replace(/\\left\(/g, '(')
+        .replace(/\\right\)/g, ')')
+        .replace(/\\left\|/g, '|')
+        .replace(/\\right\|/g, '|')
+        .replace(/\\Delta/g, 'Δ')
+        .replace(/\\dots/g, '…')
+        .replace(/\\ldots/g, '…')
+        .replace(/\\pi/g, 'π')
+        .replace(/\\cdot/g, '·')
+        .replace(/\\times/g, '×')
+        .replace(/\\div/g, '÷')
+        .replace(/\\pm/g, '±')
+        .replace(/\\neq/g, '≠')
+        .replace(/\\leq/g, '≤')
+        .replace(/\\geq/g, '≥')
+        .replace(/\\approx/g, '≈')
+        .replace(/\\Rightarrow/g, '⇒')
+        .replace(/\\rightarrow/g, '→')
+        .replace(/\\to/g, '→')
+        .replace(/\\circ/g, '°')
+        .replace(/\\ell/g, 'ℓ')
+        .replace(/\\\$/g, '$')
+        .replace(/\%/g, '%')
+        .replace(/\\,/g, ' ')
+        .replace(/\\;/g, ' ')
+        .replace(/\\ /g, ' ');
+
+      return `<span style="font-family:'Cambria Math','Times New Roman',serif;font-weight:700;color:#24101d;">${s}</span>`;
+    }
+
+    function formatMath(str) {
+      if (!str) return "";
+      const input = String(str);
+      let result = "";
+      let i = 0;
+
+      while (i < input.length) {
+        if (input[i] === "$") {
+          // Find closing unescaped $
+          let j = i + 1;
+          let foundClose = false;
+          while (j < input.length) {
+            if (input[j] === "\\" && j + 1 < input.length) {
+              j += 2; // Skip escaped character such as \$
+              continue;
+            }
+            if (input[j] === "$") {
+              foundClose = true;
+              break;
+            }
+            j++;
+          }
+          if (foundClose) {
+            const tex = input.slice(i + 1, j);
+            result += renderTex(tex);
+            i = j + 1;
+            continue;
+          }
+        }
+        result += input[i];
+        i++;
+      }
+
+      // Clean any stray un-delimited LaTeX commands if present
+      result = result
+        .replace(/\\Delta/g, 'Δ')
+        .replace(/\\dots/g, '…')
+        .replace(/\\ldots/g, '…')
+        .replace(/\\pi/g, 'π')
+        .replace(/\\circ/g, '°')
+        .replace(/\\\$/g, '$')
+        .replace(/\%/g, '%');
+      return result;
+    }
+
+    // Parse fraction or decimal input for numeric validation
+    function parseNumericValue(val) {
+      if (val === null || val === undefined) return NaN;
+      let cleaned = String(val).trim().replace(/\s+/g, "").replace(/^\+/, "");
+      if (!cleaned) return NaN;
+      if (cleaned.includes("/")) {
+        const parts = cleaned.split("/");
+        if (parts.length !== 2) return NaN;
+        const num = parseFloat(parts[0]);
+        const den = parseFloat(parts[1]);
+        if (isNaN(num) || isNaN(den) || den === 0) return NaN;
+        return num / den;
+      }
+      return parseFloat(cleaned);
+    }
+
+    function checkAnswer(q, userVal) {
+      if (q.type === "mcq") {
+        return String(userVal).trim().toUpperCase() === String(q.answer).trim().toUpperCase();
+      }
+      const userNum = parseNumericValue(userVal);
+      if (isNaN(userNum)) return false;
+      const targets = q.accepted || [q.answer];
+      return targets.some(acc => {
+        const targetNum = parseNumericValue(acc);
+        if (!isNaN(targetNum)) {
+          return Math.abs(userNum - targetNum) <= 0.015;
+        }
+        return String(userVal).trim().toLowerCase() === String(acc).trim().toLowerCase();
+      });
+    }
+
+    // Compute live analytics
+    function computeStats() {
+      let totalPracticePool = 0;
+      let attemptedCount = 0;
+      let correctCount = 0;
+      let incorrectAttempts = 0;
+
+      const byLevel = {
+        1: { total: 0, attempted: 0, correct: 0 },
+        2: { total: 0, attempted: 0, correct: 0 },
+        3: { total: 0, attempted: 0, correct: 0 },
+        mixed: { total: 0, attempted: 0, correct: 0 }
+      };
+
+      const moduleStats = MODULES.map(m => {
+        let mTotal = m.practice.length + m.mixed.length;
+        let mAttempted = 0;
+        let mCorrect = 0;
+        let mWrongTries = 0;
+
+        m.practice.forEach((q, idx) => {
+          const key = `${m.id}__p_${idx}`;
+          totalPracticePool++;
+          byLevel[q.level].total++;
+          const rec = state.attempts[key];
+          if (rec && rec.attempts > 0) {
+            attemptedCount++;
+            mAttempted++;
+            byLevel[q.level].attempted++;
+            if (rec.correct) {
+              correctCount++;
+              mCorrect++;
+              byLevel[q.level].correct++;
+            } else {
+              incorrectAttempts++;
+            }
+            if (rec.wrongCount) mWrongTries += rec.wrongCount;
+          }
+        });
+
+        m.mixed.forEach((q, idx) => {
+          const key = `${m.id}__m_${idx}`;
+          totalPracticePool++;
+          byLevel.mixed.total++;
+          const rec = state.attempts[key];
+          if (rec && rec.attempts > 0) {
+            attemptedCount++;
+            mAttempted++;
+            byLevel.mixed.attempted++;
+            if (rec.correct) {
+              correctCount++;
+              mCorrect++;
+              byLevel.mixed.correct++;
+            } else {
+              incorrectAttempts++;
+            }
+            if (rec.wrongCount) mWrongTries += rec.wrongCount;
+          }
+        });
+
+        let origSolved = 0;
+        m.originals.forEach((_, idx) => {
+          const oKey = `${m.id}__orig_${idx}`;
+          if (state.origRetakes[oKey] && state.origRetakes[oKey].solved) origSolved++;
+        });
+
+        return {
+          id: m.id,
+          title: m.title,
+          domain: m.domain,
+          total: mTotal,
+          attempted: mAttempted,
+          correct: mCorrect,
+          wrongTries: mWrongTries,
+          accuracy: mAttempted > 0 ? Math.round((mCorrect / mAttempted) * 100) : null,
+          origTotal: m.originals.length,
+          origSolved
+        };
+      });
+
+      let totalOrig = 0;
+      let totalOrigCorrected = 0;
+      moduleStats.forEach(ms => {
+        totalOrig += ms.origTotal;
+        totalOrigCorrected += ms.origSolved;
+      });
+
+      const accuracyPct = attemptedCount > 0 ? Math.round((correctCount / attemptedCount) * 100) : 0;
+
+      return {
+        totalPracticePool,
+        attemptedCount,
+        correctCount,
+        incorrectAttempts,
+        accuracyPct,
+        totalOrig,
+        totalOrigCorrected,
+        byLevel,
+        moduleStats
+      };
+    }
+
+    // Navigation
+    function switchView(viewName) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.view === viewName);
+      });
+      document.getElementById(`view-${viewName}`).classList.add("active");
+
+      if (viewName === "topics") {
+        document.getElementById("topics-overview").style.display = "block";
+        document.getElementById("module-workspace").style.display = "none";
+      }
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function continuePractising() {
+      openModule(state.lastModuleId || MODULES[0].id, "practice");
+    }
+
+    function renderHome() {
+      const s = computeStats();
+      const overallPct = Math.round((s.correctCount / s.totalPracticePool) * 100);
+
+      document.getElementById("home-stats-grid").innerHTML = `
+        <div class="stat-card">
+          <div class="stat-label">Practice Completed</div>
+          <div class="stat-value">${s.correctCount} / ${s.totalPracticePool}</div>
+          <div class="stat-sub">${overallPct}% of full practice bank solved</div>
+          <div class="progress-track"><div class="progress-fill" style="width:${overallPct}%"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Overall Accuracy</div>
+          <div class="stat-value">${s.attemptedCount ? s.accuracyPct + "%" : "—"}</div>
+          <div class="stat-sub">${s.correctCount} right • ${s.incorrectAttempts} needing retry</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Original Mistakes Fixed</div>
+          <div class="stat-value">${s.totalOrigCorrected} / ${s.totalOrig}</div>
+          <div class="stat-sub">10 wrong + 12 unanswered from Sitting 2</div>
+          <div class="progress-track"><div class="progress-fill" style="width:${Math.round((s.totalOrigCorrected/s.totalOrig)*100)}%"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Focus Modules</div>
+          <div class="stat-value">${MODULES.length} Topics</div>
+          <div class="stat-sub">Targeted across all 4 SAT Math domains</div>
+        </div>
+      `;
+
+      // Show top priority modules (those with 3-4 missed questions or lowest completion)
+      const sorted = [...MODULES].sort((a, b) => b.originals.length - a.originals.length);
+      document.getElementById("home-priority-grid").innerHTML = sorted.slice(0, 4).map(m => renderTopicCardHTML(m, s)).join("");
+    }
+
+    function renderTopicCardHTML(m, s) {
+      const ms = s.moduleStats.find(x => x.id === m.id);
+      const pct = Math.round((ms.correct / ms.total) * 100);
+      return `
+        <div class="topic-card">
+          <div>
+            <div class="topic-top">
+              <span class="domain-tag">${m.domain}</span>
+              <span class="priority-tag">${m.badge}</span>
+            </div>
+            <h3 class="topic-title">${m.title}</h3>
+            <p class="topic-sub">${m.subtitle}</p>
+            <div class="ref-pills">
+              ${m.origRefs.map(r => `<span class="ref-pill">${r}</span>`).join("")}
+            </div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:700; color:var(--text-muted);">
+              <span>Mastery: ${ms.correct}/${ms.total} solved</span>
+              <span>Orig Fixed: ${ms.origSolved}/${ms.origTotal}</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+            <div class="topic-footer">
+              <button class="btn-secondary" onclick="openModule('${m.id}', 'review')">1. Review Mistake</button>
+              <button class="btn-glossy" style="padding:8px 16px; font-size:0.84rem;" onclick="openModule('${m.id}', 'practice')">2. Practise ✦</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTopicsList() {
+      const s = computeStats();
+      document.getElementById("all-topics-grid").innerHTML = MODULES.map(m => renderTopicCardHTML(m, s)).join("");
+    }
+
+    // Active Module Workspace
+    let activeModId = null;
+    let activeStage = "review"; // 'review' | 'practice' | 'mixed' | 'retake'
+    let activeLevelFilter = "all"; // 'all' | '1' | '2' | '3'
+
+    function openModule(modId, stage = "review") {
+      activeModId = modId;
+      activeStage = stage;
+      activeLevelFilter = "all";
+      state.lastModuleId = modId;
+      saveState();
+
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === "topics"));
+      document.getElementById("view-topics").classList.add("active");
+      document.getElementById("topics-overview").style.display = "none";
+      document.getElementById("module-workspace").style.display = "block";
+
+      renderWorkspace();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setStage(stage) {
+      activeStage = stage;
+      renderWorkspace();
+    }
+
+    function setLevelFilter(lvl) {
+      activeLevelFilter = lvl;
+      renderWorkspace();
+    }
+
+    function renderWorkspace() {
+      const m = MODULES.find(x => x.id === activeModId);
+      if (!m) return;
+      const s = computeStats();
+      const ms = s.moduleStats.find(x => x.id === m.id);
+
+      let bodyHTML = "";
+
+      if (activeStage === "review") {
+        bodyHTML = `
+          <div style="margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <h3 class="sec-title">Step A: Review Your Original Mock Mistakes (${m.originals.length})</h3>
+            <button class="btn-glossy" onclick="setStage('practice')">Start Targeted Practice (10 Questions) →</button>
+          </div>
+          ${m.originals.map((o, idx) => `
+            <div class="orig-card">
+              <div class="orig-meta">
+                <div>
+                  <span class="priority-tag">${o.ref}</span>
+                  <span class="domain-tag" style="margin-left:6px;">${o.difficulty}</span>
+                </div>
+                <span style="font-size:0.82rem; font-weight:700; color:var(--text-muted);">Status: ${o.status} • Time: ${o.time}</span>
+              </div>
+              <div class="q-prompt">${formatMath(o.prompt)}</div>
+              ${o.choices ? `<div style="margin-bottom:14px; display:grid; gap:6px; font-size:0.93rem;">${o.choices.map(c => `<div>${formatMath(c)}</div>`).join("")}</div>` : ""}
+              <div class="ans-compare">
+                <div class="ans-box wrong">Your Mock Answer: ${formatMath(o.studentAns)}</div>
+                <div class="ans-box right">Correct Answer: ${formatMath(o.correctAns)}</div>
+              </div>
+              <div class="explain-grid">
+                <div class="explain-item">
+                  <h4>1. Concept Tested</h4>
+                  <p>${formatMath(o.explanation.concept)}</p>
+                </div>
+                <div class="explain-item">
+                  <h4>2. Correct Approach</h4>
+                  <p>${formatMath(o.explanation.approach)}</p>
+                </div>
+                <div class="explain-item">
+                  <h4>3. Why Selected Answer Was Incorrect</h4>
+                  <p>${formatMath(o.explanation.whyWrong)}</p>
+                </div>
+                <div class="explain-item">
+                  <h4>4. What to Watch Out For</h4>
+                  <p>${formatMath(o.explanation.watchOut)}</p>
+                </div>
+              </div>
+            </div>
+          `).join("")}
+          <div style="text-align:right; margin-top:16px;">
+            <button class="btn-glossy" onclick="setStage('practice')">Proceed to Step B: Immediate Targeted Practice →</button>
+          </div>
+        `;
+      } else if (activeStage === "practice") {
+        const filtered = m.practice
+          .map((q, idx) => ({ q, idx }))
+          .filter(item => activeLevelFilter === "all" || String(item.q.level) === activeLevelFilter);
+
+        bodyHTML = `
+          <div style="margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <h3 class="sec-title">Step B & C: Progressive Targeted Practice</h3>
+              <p style="font-size:0.86rem; color:var(--text-muted);">Level 1 builds accuracy → Level 2 builds flexibility → Level 3 delivers authentic SAT challenge.</p>
+            </div>
+            <button class="btn-glossy" onclick="setStage('mixed')">Next: Mixed Challenge (5 Qs) →</button>
+          </div>
+          <div class="level-filter">
+            <button class="lvl-chip ${activeLevelFilter === 'all' ? 'active' : ''}" onclick="setLevelFilter('all')">All Levels (10)</button>
+            <button class="lvl-chip ${activeLevelFilter === '1' ? 'active' : ''}" onclick="setLevelFilter('1')">Level 1: Build Accuracy (3)</button>
+            <button class="lvl-chip ${activeLevelFilter === '2' ? 'active' : ''}" onclick="setLevelFilter('2')">Level 2: Develop Flexibility (4)</button>
+            <button class="lvl-chip ${activeLevelFilter === '3' ? 'active' : ''}" onclick="setLevelFilter('3')">Level 3: SAT Challenge (3)</button>
+          </div>
+          ${filtered.map(({ q, idx }) => renderInteractiveQuestionCard(m.id, `p_${idx}`, q, `Practice Q${idx + 1}`)).join("")}
+          <div style="text-align:right; margin-top:16px;">
+            <button class="btn-glossy" onclick="setStage('mixed')">Proceed to Step E: Mixed Application Challenge →</button>
+          </div>
+        `;
+      } else if (activeStage === "mixed") {
+        bodyHTML = `
+          <div style="margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <h3 class="sec-title">Step E: Mixed Application Challenge (5 Questions)</h3>
+              <p style="font-size:0.86rem; color:var(--text-muted);">No difficulty tags or method hints—recognise the structure and apply the right method independently.</p>
+            </div>
+            <button class="btn-glossy" onclick="setStage('retake')">Final Step: Re-Attempt Original Questions →</button>
+          </div>
+          ${m.mixed.map((q, idx) => renderInteractiveQuestionCard(m.id, `m_${idx}`, q, `Mixed Challenge #${idx + 1}`, true)).join("")}
+          <div style="text-align:right; margin-top:16px;">
+            <button class="btn-glossy" onclick="setStage('retake')">Proceed to Step F: Return to Original Mock Questions →</button>
+          </div>
+        `;
+      } else if (activeStage === "retake") {
+        bodyHTML = `
+          <div style="margin-bottom:14px;">
+            <h3 class="sec-title">Step F: Return to Your Original Mock Examination Questions</h3>
+            <p style="font-size:0.86rem; color:var(--text-muted);">Solve the exact questions from your Sitting 2 mock exam independently and verify you have conquered the trap.</p>
+          </div>
+          ${m.originals.map((o, idx) => renderOriginalRetakeCard(m.id, idx, o)).join("")}
+        `;
+      }
+
+      document.getElementById("module-workspace").innerHTML = `
+        <div class="workspace-header">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <button class="btn-secondary" onclick="switchView('topics')">← All Modules</button>
+            <span class="priority-tag">${m.domain} • ${ms.correct}/${ms.total} Practice Solved</span>
+          </div>
+          <h2 style="font-size:1.45rem; font-weight:850; margin-top:12px;">${m.title}</h2>
+          <p style="font-size:0.9rem; color:var(--text-muted);">${m.subtitle}</p>
+
+          <div class="stage-stepper">
+            <button class="stage-btn ${activeStage === 'review' ? 'active' : ''}" onclick="setStage('review')">
+              <div class="stage-step-num">Step A</div>
+              <div class="stage-step-name">1. Original Mistakes (${m.originals.length})</div>
+            </button>
+            <button class="stage-btn ${activeStage === 'practice' ? 'active' : ''}" onclick="setStage('practice')">
+              <div class="stage-step-num">Step B & C</div>
+              <div class="stage-step-name">2. Targeted Practice (10)</div>
+            </button>
+            <button class="stage-btn ${activeStage === 'mixed' ? 'active' : ''}" onclick="setStage('mixed')">
+              <div class="stage-step-num">Step E</div>
+              <div class="stage-step-name">3. Mixed Challenge (5)</div>
+            </button>
+            <button class="stage-btn ${activeStage === 'retake' ? 'active' : ''}" onclick="setStage('retake')">
+              <div class="stage-step-num">Step F</div>
+              <div class="stage-step-name">4. Original Retake (${ms.origSolved}/${m.originals.length})</div>
+            </button>
+          </div>
+        </div>
+        ${bodyHTML}
+      `;
+    }
+
+    function renderInteractiveQuestionCard(modId, qSubKey, q, label, hideLevel = false) {
+      const fullKey = `${modId}__${qSubKey}`;
+      const rec = state.attempts[fullKey] || { attempts: 0, correct: false, lastAnswer: "", showFeedback: false };
+
+      const levelLabels = {
+        1: "Level 1 • Build Accuracy",
+        2: "Level 2 • Develop Flexibility",
+        3: "Level 3 • SAT Challenge"
+      };
+
+      let inputHTML = "";
+      if (q.type === "mcq") {
+        inputHTML = `
+          <div class="choices-list">
+            ${q.choices.map((ch, cIdx) => {
+              const letter = ["A", "B", "C", "D"][cIdx];
+              let cls = "choice-btn";
+              if (rec.lastAnswer === letter) cls += " selected";
+              if (rec.showFeedback) {
+                if (letter === q.answer) cls += " correct-reveal";
+                else if (rec.lastAnswer === letter && !rec.correct) cls += " wrong-reveal";
+              }
+              return `<button class="${cls}" onclick="selectChoice('${fullKey}', '${letter}')">${formatMath(ch)}</button>`;
+            }).join("")}
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn-glossy" style="padding:9px 20px; font-size:0.88rem;" onclick="submitQuestion('${fullKey}')">Submit Answer ✦</button>
+            ${rec.showFeedback && !rec.correct ? `<button class="btn-secondary" onclick="retryQuestion('${fullKey}')">Try Again</button>` : ""}
+          </div>
+        `;
+      } else {
+        inputHTML = `
+          <div class="numeric-row">
+            <input type="text" id="input_${fullKey}" class="numeric-input" placeholder="Enter exact value or fraction" value="${rec.lastAnswer || ''}" onkeydown="if(event.key==='Enter') submitQuestion('${fullKey}')" />
+            <button class="btn-glossy" style="padding:10px 20px; font-size:0.88rem;" onclick="submitQuestion('${fullKey}')">Submit Answer ✦</button>
+            ${rec.showFeedback && !rec.correct ? `<button class="btn-secondary" onclick="retryQuestion('${fullKey}')">Try Again</button>` : ""}
+          </div>
+        `;
+      }
+
+      let feedbackHTML = "";
+      if (rec.showFeedback) {
+        feedbackHTML = `
+          <div class="feedback-panel ${rec.correct ? 'ok' : 'bad'}">
+            <div class="feedback-title">${rec.correct ? "✦ Spot on! Correct Answer." : "Not quite yet — review the steps and try again!"}</div>
+            <div class="feedback-body">
+              <strong>Correct Answer:</strong> ${formatMath(q.answer)}<br/>
+              <strong>Step-by-Step Method:</strong> ${formatMath(q.steps)}
+            </div>
+            ${q.trap ? `<div class="trap-note"><strong>SAT Pattern & Trap Alert:</strong> ${formatMath(q.trap)}</div>` : ""}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="q-card" id="card_${fullKey}">
+          <div class="q-header">
+            <span style="font-weight:800; font-size:0.9rem; color:var(--rose-700);">${label}</span>
+            <div style="display:flex; gap:8px; align-items:center;">
+              ${!hideLevel && q.level ? `<span class="lvl-badge lvl-${q.level}">${levelLabels[q.level]}</span>` : ""}
+              ${rec.correct ? `<span class="pill-tag" style="margin:0; background:#ecfdf5; color:#065f46; border-color:#34d399;">✓ Solved</span>` : ""}
+            </div>
+          </div>
+          <div class="q-prompt">${formatMath(q.prompt)}</div>
+          ${inputHTML}
+          ${feedbackHTML}
+        </div>
+      `;
+    }
+
+    function findQuestionByKey(fullKey) {
+      const [modId, subKey] = fullKey.split("__");
+      const m = MODULES.find(x => x.id === modId);
+      if (!m) return null;
+      const [kind, idxStr] = subKey.split("_");
+      const idx = parseInt(idxStr, 10);
+      return kind === "p" ? m.practice[idx] : m.mixed[idx];
+    }
+
+    function selectChoice(fullKey, letter) {
+      const rec = state.attempts[fullKey] || { attempts: 0, correct: false, wrongCount: 0 };
+      rec.lastAnswer = letter;
+      state.attempts[fullKey] = rec;
+      saveState();
+      refreshCurrentViewAfterQuestion();
+    }
+
+    function submitQuestion(fullKey) {
+      const q = findQuestionByKey(fullKey);
+      if (!q) return;
+      const rec = state.attempts[fullKey] || { attempts: 0, correct: false, wrongCount: 0 };
+
+      if (q.type === "numeric") {
+        const inp = document.getElementById(`input_${fullKey}`);
+        if (inp) rec.lastAnswer = inp.value.trim();
+      }
+
+      if (!rec.lastAnswer) {
+        alert("Please select or enter an answer first!");
+        return;
+      }
+
+      const isRight = checkAnswer(q, rec.lastAnswer);
+      rec.attempts = (rec.attempts || 0) + 1;
+      rec.showFeedback = true;
+      if (isRight) {
+        rec.correct = true;
+      } else {
+        rec.wrongCount = (rec.wrongCount || 0) + 1;
+      }
+
+      state.attempts[fullKey] = rec;
+      saveState();
+      refreshCurrentViewAfterQuestion();
+    }
+
+    function retryQuestion(fullKey) {
+      const rec = state.attempts[fullKey];
+      if (!rec) return;
+      rec.showFeedback = false;
+      rec.lastAnswer = "";
+      state.attempts[fullKey] = rec;
+      saveState();
+      refreshCurrentViewAfterQuestion();
+    }
+
+    function refreshCurrentViewAfterQuestion() {
+      if (document.getElementById("view-topics").classList.contains("active") && document.getElementById("module-workspace").style.display === "block") {
+        renderWorkspace();
+      } else if (document.getElementById("view-additional").classList.contains("active")) {
+        renderAdditionalArena();
+      }
+      renderHome();
+      renderPerformance();
+    }
+
+    // Step F: Original Mock Question Retake
+    function renderOriginalRetakeCard(modId, idx, o) {
+      const oKey = `${modId}__orig_${idx}`;
+      const rec = state.origRetakes[oKey] || { solved: false, lastAnswer: "", showFeedback: false };
+
+      // Extract clean answer letter or numeric target
+      let targetObj = { type: o.type };
+      if (o.type === "mcq") {
+        targetObj.answer = o.correctAns.trim().charAt(0);
+      } else {
+        // Parse numeric accepted values from correctAns string
+        if (o.ref.includes("Question 13")) targetObj.accepted = ["44/3", "14.66", "14.67"];
+        else if (o.ref.includes("Question 20") && modId === "mod-nonlinear-func") targetObj.accepted = ["609"];
+        else if (o.ref.includes("Question 21")) targetObj.accepted = ["-52"];
+        else if (o.ref.includes("Question 9")) targetObj.accepted = ["31"];
+        else if (o.ref.includes("Question 12")) targetObj.accepted = ["49"];
+        else if (o.ref.includes("Question 13") && modId === "mod-systems") targetObj.accepted = ["8"];
+        else if (o.ref.includes("Question 15")) targetObj.accepted = ["-419"];
+        else if (o.ref.includes("Question 20") && modId === "mod-equiv-exp") targetObj.accepted = ["15.5", "31/2"];
+        else targetObj.accepted = [o.correctAns];
+      }
+
+      let inputHTML = "";
+      if (o.type === "mcq") {
+        inputHTML = `
+          <div class="choices-list">
+            ${o.choices.map((ch, cIdx) => {
+              const letter = ["A", "B", "C", "D"][cIdx];
+              let cls = "choice-btn";
+              if (rec.lastAnswer === letter) cls += " selected";
+              if (rec.showFeedback) {
+                if (letter === targetObj.answer) cls += " correct-reveal";
+                else if (rec.lastAnswer === letter && !rec.solved) cls += " wrong-reveal";
+              }
+              return `<button class="${cls}" onclick="selectOrigChoice('${oKey}', '${letter}')">${formatMath(ch)}</button>`;
+            }).join("")}
+          </div>
+          <button class="btn-glossy" onclick="submitOrigRetake('${oKey}', '${modId}', ${idx})">Verify Original Question ✦</button>
+        `;
+      } else {
+        inputHTML = `
+          <div class="numeric-row">
+            <input type="text" id="orig_inp_${oKey}" class="numeric-input" placeholder="Enter your answer" value="${rec.lastAnswer || ''}" />
+            <button class="btn-glossy" onclick="submitOrigRetake('${oKey}', '${modId}', ${idx})">Verify Original Question ✦</button>
+          </div>
+        `;
+      }
+
+      let compareHTML = "";
+      if (rec.showFeedback) {
+        compareHTML = `
+          <div class="feedback-panel ${rec.solved ? 'ok' : 'bad'}">
+            <div class="feedback-title">${rec.solved ? "✦ Mistake Conquered! You solved the original SAT question!" : "Keep going—compare your new attempt with the worked solution below."}</div>
+            <div class="feedback-body">
+              <strong>Your Original Mock Response:</strong> ${formatMath(o.studentAns)}<br/>
+              <strong>Your New Response:</strong> ${formatMath(rec.lastAnswer)}<br/>
+              <strong>Official Correct Answer:</strong> ${formatMath(o.correctAns)}<br/>
+              <strong>Key Method:</strong> ${formatMath(o.explanation.approach)}
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="q-card">
+          <div class="q-header">
+            <span class="priority-tag">${o.ref} • Original Mock Exam Item</span>
+            ${rec.solved ? `<span class="pill-tag" style="margin:0; background:#ecfdf5; color:#065f46; border-color:#34d399;">✓ Mistake Fixed</span>` : `<span style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">Previously: ${o.status}</span>`}
+          </div>
+          <div class="q-prompt">${formatMath(o.prompt)}</div>
+          ${inputHTML}
+          ${compareHTML}
+        </div>
+      `;
+    }
+
+    function selectOrigChoice(oKey, letter) {
+      const rec = state.origRetakes[oKey] || { solved: false, lastAnswer: "", showFeedback: false };
+      rec.lastAnswer = letter;
+      state.origRetakes[oKey] = rec;
+      saveState();
+      renderWorkspace();
+    }
+
+    function submitOrigRetake(oKey, modId, idx) {
+      const m = MODULES.find(x => x.id === modId);
+      const o = m.originals[idx];
+      const rec = state.origRetakes[oKey] || { solved: false, lastAnswer: "", showFeedback: false };
+
+      if (o.type === "numeric") {
+        const inp = document.getElementById(`orig_inp_${oKey}`);
+        if (inp) rec.lastAnswer = inp.value.trim();
+      }
+      if (!rec.lastAnswer) {
+        alert("Please select or enter an answer first!");
+        return;
+      }
+
+      let targetObj = { type: o.type };
+      if (o.type === "mcq") {
+        targetObj.answer = o.correctAns.trim().charAt(0);
+      } else {
+        if (o.ref.includes("Question 13") && modId === "mod-linear-eq") targetObj.accepted = ["44/3", "14.66", "14.67"];
+        else if (o.ref.includes("Question 20") && modId === "mod-nonlinear-func") targetObj.accepted = ["609"];
+        else if (o.ref.includes("Question 21")) targetObj.accepted = ["-52"];
+        else if (o.ref.includes("Question 9")) targetObj.accepted = ["31"];
+        else if (o.ref.includes("Question 12")) targetObj.accepted = ["49"];
+        else if (o.ref.includes("Question 13") && modId === "mod-systems") targetObj.accepted = ["8"];
+        else if (o.ref.includes("Question 15")) targetObj.accepted = ["-419"];
+        else if (o.ref.includes("Question 20") && modId === "mod-equiv-exp") targetObj.accepted = ["15.5", "31/2"];
+        else targetObj.accepted = [o.correctAns];
+      }
+
+      rec.solved = checkAnswer(targetObj, rec.lastAnswer);
+      rec.showFeedback = true;
+      state.origRetakes[oKey] = rec;
+      saveState();
+      renderWorkspace();
+      renderHome();
+      renderPerformance();
+    }
+
+    // Performance Dashboard
+    function renderPerformance() {
+      const s = computeStats();
+
+      document.getElementById("perf-summary-grid").innerHTML = `
+        <div class="stat-card">
+          <div class="stat-label">Questions Attempted</div>
+          <div class="stat-value">${s.attemptedCount}</div>
+          <div class="stat-sub">Out of ${s.totalPracticePool} generated SAT items</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Correct Answers</div>
+          <div class="stat-value">${s.correctCount}</div>
+          <div class="stat-sub">${s.accuracyPct}% overall accuracy</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Needs Retry</div>
+          <div class="stat-value">${s.incorrectAttempts}</div>
+          <div class="stat-sub">Attempted but not yet solved</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Mock Mistakes Fixed</div>
+          <div class="stat-value">${s.totalOrigCorrected} / ${s.totalOrig}</div>
+          <div class="stat-sub">Verified via Step F Retake</div>
+        </div>
+      `;
+
+      document.getElementById("perf-topic-bars").innerHTML = s.moduleStats.map(ms => {
+        const pct = ms.attempted > 0 ? ms.accuracy : 0;
+        const label = ms.attempted > 0 ? `${ms.accuracy}% (${ms.correct}/${ms.attempted})` : "Not started";
+        return `
+          <div class="perf-row">
+            <div class="perf-row-top">
+              <span>${ms.title}</span>
+              <span style="color:var(--pink-600);">${label}</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      }).join("");
+
+      const tiers = [
+        { key: 1, name: "Level 1 • Build Accuracy" },
+        { key: 2, name: "Level 2 • Develop Flexibility" },
+        { key: 3, name: "Level 3 • SAT Challenge" },
+        { key: "mixed", name: "Mixed Application Challenges" }
+      ];
+
+      document.getElementById("perf-diff-bars").innerHTML = tiers.map(t => {
+        const d = s.byLevel[t.key];
+        const pct = d.attempted > 0 ? Math.round((d.correct / d.attempted) * 100) : 0;
+        const label = d.attempted > 0 ? `${pct}% (${d.correct}/${d.attempted})` : "0 attempted";
+        return `
+          <div class="perf-row">
+            <div class="perf-row-top">
+              <span>${t.name}</span>
+              <span style="color:var(--pink-600);">${label}</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      }).join("");
+
+      const struggling = s.moduleStats.filter(ms => ms.wrongTries >= 2 || (ms.attempted > 0 && ms.accuracy < 65));
+      document.getElementById("struggle-summary").innerHTML = struggling.length
+        ? `Repeated errors detected in: <strong>${struggling.map(x => x.title).join(", ")}</strong>. Head to <em>Additional Practice</em> to drill these patterns.`
+        : "No repeated error patterns flagged yet! Keep completing modules to track accuracy across difficulty tiers.";
+
+      // Originals table
+      const rows = [];
+      MODULES.forEach(m => {
+        m.originals.forEach((o, idx) => {
+          const oKey = `${m.id}__orig_${idx}`;
+          const fixed = state.origRetakes[oKey] && state.origRetakes[oKey].solved;
+          rows.push(`
+            <tr>
+              <td><strong>${o.ref}</strong></td>
+              <td>${m.title}</td>
+              <td>${o.status}</td>
+              <td>${o.time}</td>
+              <td>
+                ${fixed
+                  ? `<span class="pill-tag" style="margin:0;background:#ecfdf5;color:#065f46;border-color:#34d399;">✓ Corrected</span>`
+                  : `<button class="btn-secondary" style="padding:4px 12px;font-size:0.78rem;" onclick="openModule('${m.id}', 'retake')">Retake Now</button>`}
+              </td>
+            </tr>
+          `);
+        });
+      });
+      document.getElementById("originals-tracker-body").innerHTML = rows.join("");
+    }
+
+    // Additional Practice Arena
+    let adaptivePool = [];
+    let adaptiveTitle = "";
+
+    function generateAdaptiveSet(mode) {
+      const allItems = [];
+      MODULES.forEach(m => {
+        m.practice.forEach((q, idx) => allItems.push({ modId: m.id, subKey: `p_${idx}`, q, modTitle: m.title }));
+        m.mixed.forEach((q, idx) => allItems.push({ modId: m.id, subKey: `m_${idx}`, q, modTitle: m.title }));
+      });
+
+      if (mode === "missed") {
+        adaptiveTitle = "Missed & Unsolved Questions Drill";
+        adaptivePool = allItems.filter(item => {
+          const rec = state.attempts[`${item.modId}__${item.subKey}`];
+          return rec && rec.attempts > 0 && !rec.correct;
+        });
+        if (adaptivePool.length === 0) {
+          adaptiveTitle = "Fresh Unattempted Questions Drill (Zero Missed Questions Pending!)";
+          adaptivePool = allItems.filter(item => !state.attempts[`${item.modId}__${item.subKey}`]).slice(0, 8);
+        }
+      } else if (mode === "hard") {
+        adaptiveTitle = "Level 3 SAT Challenge Cross-Topic Set";
+        adaptivePool = allItems.filter(item => item.q.level === 3).sort(() => Math.random() - 0.5).slice(0, 10);
+      } else {
+        adaptiveTitle = "10-Question Mixed SAT Math Simulator";
+        adaptivePool = [...allItems].sort(() => Math.random() - 0.5).slice(0, 10);
+      }
+
+      renderAdditionalArena();
+    }
+
+    function renderAdditionalArena() {
+      const arena = document.getElementById("additional-arena");
+      if (!adaptivePool.length) {
+        arena.innerHTML = `<div class="stat-card" style="text-align:center; padding:32px; color:var(--text-muted);">Choose a drill mode above to generate a custom SAT practice set! ✦</div>`;
+        return;
+      }
+      arena.innerHTML = `
+        <div class="sec-head">
+          <h3 class="sec-title">${adaptiveTitle} (${adaptivePool.length} Questions)</h3>
+        </div>
+        ${adaptivePool.map((item, idx) => renderInteractiveQuestionCard(item.modId, item.subKey, item.q, `Simulator Q${idx + 1} • ${item.modTitle}`, true)).join("")}
+      `;
+    }
+
+    function renderAll() {
+      renderHome();
+      renderTopicsList();
+      renderPerformance();
+      if (document.getElementById("module-workspace").style.display === "block") {
+        renderWorkspace();
+      }
+      renderAdditionalArena();
+    }
+
+    // Initial render
+    renderAll();
+  </script>
+</body>
+</html>
